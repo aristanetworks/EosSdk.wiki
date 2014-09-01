@@ -3,4 +3,44 @@
 Unlike traditional features, EOS SDK is distributed as an independent RPM that is installed on EOS as an extension. This separate release process allows us to rapidly introduce new features to the SDK, without requiring you to reboot your switches or upgrade EOS versions. This page will guide you through installing the RPM to either a physical switch or a vEOS instance.
 
 ## Installation instructions
-First, download the EosSdk.i686.rpm from the Arista downloads portal. Next, copy the RPM to either the switch (or, alternatively, to the vEOS virtual machine). This can be accomplished with a standard `scp` call from the download server, or by using `copy` CLI command on your switch.
+First, download the EosSdk.i686.rpm from the Arista downloads portal. Next, copy the RPM to the `extension:` directory on your switch:
+```sh
+switch# copy <url-or-path-to-the-rpm> extension:
+Copy completed successfully.
+```
+If your switch does not have connectivity to the server where you originally downloaded the RPM, you can first `scp` the RPM to the switch (say, to `/mnt/flash/`) and then run the copy command with a local path (i.e. `switch# copy flash:EosSdk.i686.rpm extension:`).
+
+At this point you can install the extension:
+```sh
+switch# extension EosSdk.i686.rpm
+```
+... and voila, you can now use the SDK! Go ahead, try checking out the SDK version via the Python bindings:
+```sh
+switch# bash python
+Welcome to the Python shell.  Press Ctrl-D to exit.
+>>> import eossdk
+>>> print eossdk.version
+1.3.1
+>>> exit()
+```
+
+Before deploying the SDK in production, you will likely want to perform a few extra steps. First, you'll want to make sure the EosSdk RPM is installed after a reboot. To do this, make it a bootup-extension:
+```sh
+switch# copy installed-extensions boot-extensions
+```
+Secondly, if using the SDK on a machine with two supervisors installed, you'll want to repeat these installation instructions on the standby supervisor, so your agent can run on the other CPU after a switchover event.
+
+If at any point you need to examine the extension, use the `show extension` CLI. For example:
+```sh
+switch# show extension
+Name                                       Version/Release           Status RPMs
+------------------------------------------ ------------------------- ------ ----
+EosSdk.i686.rpm                            1.3.1/2044576.2013eossdkb A, I      1
+
+A: available | NA: not available | I: installed | NI: not installed | F: forced
+```
+Additionally, if you wish to uninstall the extension, simply run
+```sh
+switch# no extension EosSdk.i686.rpm
+switch# delete extension:EosSdk.i686.rpm
+```
