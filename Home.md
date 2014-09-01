@@ -1,0 +1,1 @@
+The EOS Software Development Kit (EOS SDK) lets you write native, high-performance apps that run on Arista switches.
