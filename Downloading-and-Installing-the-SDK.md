@@ -15,7 +15,7 @@ First, download the EosSdk.i686.rpm from the Arista downloads portal. Next, copy
 switch# copy <url-or-path-to-the-rpm> extension:
 Copy completed successfully.
 ```
-If your switch does not have connectivity to the server where you originally downloaded the RPM, you can first `scp` the RPM to the switch (say, to `/mnt/flash/`) and then run the copy command with a local path (i.e. `switch# copy flash:EosSdk.i686.rpm extension:`).
+If your switch does not have connectivity to the server where you originally downloaded the RPM, you can first `scp` the RPM to the switch (say, to `/mnt/flash/`) and then run the copy command with a local path (i.e. `copy flash:EosSdk.i686.rpm extension:`).
 
 At this point you can install the extension:
 ```sh
