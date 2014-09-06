@@ -5,4 +5,4 @@ This tutorial will walk you through building, installing, and running your first
 The complete code for the agent can be found in the examples directory, at [HelloWorld.cpp] for the C++ version of the agent, and [HelloWorld.py] for the Python implementation.
 
 ## Getting started
-First, prepare your environment by following the [download an installation instructions](https://github.com/aristanetworks/EosSdk/wiki/Downloading-and-Installing-the-SDK).
+First, we'll need an instance of EOS where we can run our new agent, which means we'll need either a vEOS virtual machine, or a physical switch. We then need to install the EOS SDK RPM, which contains the binary implementation of the SDK. Follow the [download an installation instructions](https://github.com/aristanetworks/EosSdk/wiki/Downloading-and-Installing-the-SDK) to set up both of these items.
