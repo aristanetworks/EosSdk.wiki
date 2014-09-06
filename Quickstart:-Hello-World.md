@@ -138,7 +138,7 @@ You may wonder when any initial state could have been created. There are many wa
 
 In any case, your agent was started, and needs to make sure it can sanely handle what is already in Sysdb. At this point, there is nothing more to do so we return control to the event loop and wait for another event to occur.
 
-Let's assume the co-inventor of Ethernet now enters his name at the EOS CLI: `option name value Robert Metcalfe`. Under the hood, this command sets a configuration option for agent in Sysdb. Sysdb notices that we registered for notifications on this state, and thus notifies the SDK of the new state. The SDK, in turn, transforms this update into a `std::string` key/value pair and calls `on_agent_option` with the new value. Since we overrode this method as well, our callback runs:
+Let's assume the co-inventor of Ethernet now enters his name at the EOS CLI: `option name value Robert Metcalfe`. Under the hood, this command sets a configuration option for agent in Sysdb. Sysdb notices that we registered for notifications on this state, and thus notifies this process of the new state via a connection that the SDK established when starting the `main_loop`. The SDK, in turn, transforms this update into a `std::string` key/value pair and calls `on_agent_option` with the new value. Since we overrode this method as well, our callback runs:
 ```cpp
    void on_agent_option(std::string const & option_name,
                         std::string const & value) {
@@ -157,4 +157,19 @@ Let's assume the co-inventor of Ethernet now enters his name at the EOS CLI: `op
       }
    }
 ```
+This method is straightforward: if the 'name' option changed, we go ahead and update the greeting appropriately. We then return to the event loop to await further notifications.
 
+The last piece of this function is the cleanup mechanism. If this agent is ever `shutdown`, we are given the chance to cleanup any status. Note that this cleanup is not guaranteed to run: the underlying agent process could be abruptly terminated by the system for any number of reasons. However, if we are cleanly disabled, the `agent_handler`'s `on_enabled` callback will fire:
+```cpp
+   void on_agent_enabled(bool enabled) {
+      if (!enabled) {
+         t.trace0("Shutting down");
+         agent_mgr->status_set("greeting", "Adios!");
+         agent_mgr->agent_shutdown_complete_is(true);
+      }
+   }
+```
+
+In this case we don't have to do much: we just publish a goodbye message and alert the agent_mgr that we have completed cleanup. Under the hood, the SDK then exits the event loop and the process exits.
+
+Congratulations on finishing your first walkthrough of an EOS SDK agent!
