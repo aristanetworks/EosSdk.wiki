@@ -10,11 +10,11 @@ First, we'll need an EOS instance where we can run our new agent. That means we'
 ### Building your agent
 If you want to use the Python version of the agent, there is no need to build anything. All you need to do is copy the script to the switch:
 ```bash
-switch# copy <URL-to-the-raw-HelloWorld.py-file> /mnt/flash/HelloWorld.py
+switch# copy https://raw.github.com/aristanetworks/EosSdk/blob/master/examples/HelloWorld.py/mnt/flash/HelloWorld.py
 ```
 
 For the C++ version of the agent, you'll need a 32-bit Linux environment with the stubs tarball downloaded, unpacked, and built. See [Building your agent](<<<<) for more information on setting up your build environment. 
-Then, copy the [HelloWorld.cpp](https://github.com/aristanetworks/EosSdk/blob/master/examples/HelloWorld.py<<<<) file to your build directory and run:
+Then, copy the [HelloWorld.cpp](https://raw.github.com/aristanetworks/EosSdk/blob/master/examples/HelloWorld.cpp) file to your build directory and run:
 ```bash
 bash# g++ -std=gnu++0x -o HelloWorldBinary HelloWorld.cpp -leos
 ```
@@ -73,3 +73,40 @@ Data           Value
 -------------- ------
 greeting       Adios!
 ```
+
+## Anatomy of the HelloWorld agent
+In this section, we will explore the code behind the HelloWorld C++ agent. The same explanations hold for the Python variant.
+
+### In the beginning...
+The agent executable first runs when you enter `no shutdown` via the CLI. At this point, ProcMgr starts up an instance of your agent, using the command stored in the `exec` CLI. As we game `exec` a path to our executable, ProcMgr will just directly run the agent, and thus, will first hit the `main()` function:
+```cpp
+int main(int argc, char ** argv) {
+   eos::sdk sdk;
+   hello_world_agent agent(sdk);
+   sdk.main_loop(argc, argv);
+}
+```
+The set-up for this agent is simple. We first create an instance of the SDK, using `eos::sdk`'s [default constructor](https://github.com/aristanetworks/EosSdk/blob/master/eos/sdk.h#L47). We then construct the `hello_world_agent` class, which contains the meat of the program's logic. Let's see what happens there:
+```cpp
+class hello_world_agent : public eos::agent_handler {
+ public:
+   eos::agent_mgr * agent_mgr;
+   eos::tracer t;
+
+   explicit hello_world_agent(eos::sdk & sdk)
+         : eos::agent_handler(sdk.get_agent_mgr()),
+           agent_mgr(sdk.get_agent_mgr()),
+           t("HelloWorldCppAgent") {
+      t.trace0("Agent constructed");
+   }
+   // ...
+};
+```
+The first thing to notice is that the hello_world_agent inherits from [`eos::agent_handler`](https://github.com/aristanetworks/EosSdk/blob/master/eos/agent.h#L74). All agents should have at least one class that subclasses the `agent_handler`, as this handler provides agent-specific callbacks alerting you of startup, shutdown and configuration events. In many cases, your main class will inherit from several handlers, each providing specific `on_xxx()` callbacks that let you react to other network events. As our HelloWorld agent only cares about agent options, we only need to subclass from the `agent_handler`.
+
+In the `hello_world_agent` constructor, we go ahead and initialize various elements:
+* our superclass, which takes an `eos::agent_mgr`...
+* ... which we also store in a class `agent_mgr *` instance variable
+* and finally a [`eos::tracer`](https://github.com/aristanetworks/EosSdk/blob/master/eos/tracer.h) object, which lets our agent output debug trace statements to its log file when tracing is enabled
+
+At this point, all of the relevant classes, data structures and logic are created, so, back in our `main` function, we begin the `main_loop`. This function never returns and instead creates the continuously running event loop, managed by the SDK.
