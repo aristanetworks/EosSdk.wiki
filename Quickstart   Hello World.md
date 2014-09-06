@@ -7,7 +7,7 @@ The complete code for the agent can be found in the examples directory, at [Hell
 ## Getting Started
 First, we'll need an EOS instance where we can run our new agent. That means we'll need either a vEOS virtual machine or a physical switch. We then need to install the EOS SDK RPM, which contains the binary implementation of the SDK. Follow the [download an installation instructions](https://github.com/aristanetworks/EosSdk/wiki/Downloading-and-Installing-the-SDK) for information on how to complete both of these steps.
 
-### Building the agent
+### Building your agent
 If you want to use the Python version of the agent, there is no need to build anything. All you need to do is copy the script to the switch:
 ```bash
 switch# copy <URL-to-the-raw-HelloWorld.py-file> /mnt/flash/HelloWorld.py
@@ -21,7 +21,7 @@ bash# g++ -std=gnu++0x -o HelloWorldBinary HelloWorld.cpp -leos
 which will create an executable named `HelloWorldBinary` in your current directory. Copy that file to your switch's /mnt/flash/ directory.
 
 ## Running your Agent
-Now that we have EOS with the SDK installed, along with an agent executable, let's run the agent!
+Now that we have a switch with the SDK installed along with an agent executable, let's run the agent!
 ```bash
 bash# ssh admin@myAristaSwitch
 switch> enable
