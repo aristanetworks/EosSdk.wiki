@@ -10,7 +10,7 @@ First, we'll need an EOS instance where we can run our new agent. That means we'
 ### Building your agent
 If you want to use the Python version of the agent, there is no need to build anything. All you need to do is copy the script to the switch:
 ```bash
-switch# copy https://raw.github.com/aristanetworks/EosSdk/blob/master/examples/HelloWorld.py/mnt/flash/HelloWorld.py
+switch# copy https://raw.github.com/aristanetworks/EosSdk/blob/master/examples/HelloWorld.py mnt/flash/HelloWorld.py
 ```
 
 For the C++ version of the agent, you'll need a 32-bit Linux environment with the stubs tarball downloaded, unpacked, and built. See [Building your agent](<<<<) for more information on setting up your build environment. 
@@ -107,6 +107,54 @@ The first thing to notice is that the hello_world_agent inherits from [`eos::age
 In the `hello_world_agent` constructor, we go ahead and initialize various elements:
 * our superclass, which takes an `eos::agent_mgr`...
 * ... which we also store in a class `agent_mgr *` instance variable
-* and finally a [`eos::tracer`](https://github.com/aristanetworks/EosSdk/blob/master/eos/tracer.h) object, which lets our agent output debug trace statements to its log file when tracing is enabled
+* and finally an [`eos::tracer`](https://github.com/aristanetworks/EosSdk/blob/master/eos/tracer.h) object, which lets our agent output debug trace statements to its log file when tracing is enabled
 
-At this point, all of the relevant classes, data structures and logic are created, so, back in our `main` function, we begin the `main_loop`. This function never returns and instead creates the continuously running event loop, managed by the SDK.
+At this point, all of the relevant classes, data structures, and logic are created, so, back in our `main` function, we start the `main_loop`. This function never returns and instead creates the continuously running event loop, managed by the SDK.
+
+Before this point, our program has simply been a C++ class that has no connection to Sysdb. This means that none of the `on_xxx()` callbacks will fire, and the `agent_mgr` will not be able to set or read any state. Our call to start the `main_loop` changes this: the SDK connects to Sysdb, synchronizes any state needed by the `agent_mgr`, and registers itself for any relevant notifications. When this dance is complete, the `agent_handler`'s `on_initialized` method is called, a method that our `hello_world_agent` overrides:
+```cpp
+   void on_initialized() {
+      t.trace0("Initialized");
+      std::string name = agent_mgr->agent_option("name");
+      if(name.empty()) {
+         // No name initially set.
+         agent_mgr->status_set("greeting", "Welcome! What is your name?");
+      } else {
+         // Handle initial state.
+         on_agent_option("name", name);
+      }
+   }
+```
+
+The first thing we do upon initialization is check if Sysdb already has any relevant state set. For our agent, we just care if somebody has told us their name, so we go and ask the agent_mgr for the value corresponding to the agent_option called "name". If the option is not set, the call to `agent_option` will result in an empty string (as documented in [`agent.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/agent.h)), so we'll just set a welcome message. Otherwise, there was already a name set, so we jump to the on_agent_option logic, which handles handles the agent name.
+
+You may wonder when any initial state could have been created. There are many ways that this could have happened:
+* The user may have set the `name` option before running `no shutdown` from the CLI, thus seeding Sysdb with a name already.
+* The switch may have been rebooted, and the start-up configuration contained the command `option name value <name>` for this daemon, meaning the configuration was set before your agent was ever enabled.
+* A stateful switchover event happened, meaning that control transferred from one supervisor to another on a modular system. To your agent, this just looks like an agent restart where state already was set.
+* Your agent was buggy and crashed, causing ProcMgr to restart it.
+* Someone, or some other program, set that state in Sysdb.
+* Or one of many other causes.
+
+In any case, your agent was started, and needs to make sure it can sanely handle what is already in Sysdb. At this point, there is nothing more to do so we return control to the event loop and wait for another event to occur.
+
+Let's assume the co-inventor of Ethernet now enters his name at the EOS CLI: `option name value Robert Metcalfe`. Under the hood, this command sets a configuration option for agent in Sysdb. Sysdb notices that we registered for notifications on this state, and thus notifies the SDK of the new state. The SDK, in turn, transforms this update into a `std::string` key/value pair and calls `on_agent_option` with the new value. Since we overrode this method as well, our callback runs:
+```cpp
+   void on_agent_option(std::string const & option_name,
+                        std::string const & value) {
+      if(option_name == "name") {
+         if(value.empty()) {
+            // User deleted the 'name' option
+            t.trace3("Name deleted");
+            agent_mgr->status_set("greeting", "Goodbye!");
+         } else {
+            // Now *this* is what social networking is all
+            // about. Somebody set, or changed, the name option. Let's
+            // do some salutations!
+            t.trace3("Saying hi to %s", value.c_str());
+            agent_mgr->status_set("greeting", "Hello " + value + "!");
+         }
+      }
+   }
+```
+
