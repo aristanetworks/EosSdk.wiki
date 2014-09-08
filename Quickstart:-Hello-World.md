@@ -18,7 +18,7 @@ Then, copy the [HelloWorld.cpp](https://raw.github.com/aristanetworks/EosSdk/blo
 ```bash
 bash# g++ -std=gnu++0x -o HelloWorldBinary HelloWorld.cpp -leos
 ```
-which will create an executable named `HelloWorldBinary` in your current directory. Copy that file to your switch's /mnt/flash/ directory.
+This will create an executable named `HelloWorldBinary` in your current directory. Copy that file to your switch's /mnt/flash/ directory.
 
 ## Running your Agent
 Now that we have a switch with the SDK installed along with an agent executable, let's run the agent!
@@ -78,7 +78,7 @@ greeting       Adios!
 In this section, we will explore the code behind the HelloWorld C++ agent. The same explanations hold for the Python variant.
 
 ### In the beginning...
-The agent executable first runs when you enter `no shutdown` via the CLI. At this point, ProcMgr starts up an instance of your agent, using the command stored in the `exec` CLI. As we game `exec` a path to our executable, ProcMgr will just directly run the agent, and thus, will first hit the `main()` function:
+The agent executable first runs when you enter `no shutdown` via the CLI. At this point, ProcMgr starts up an instance of your agent, using the command stored in the `exec` CLI. As we set `exec` to the path of our executable, ProcMgr will run this file, which, like all C++ programs, begins execution at the `main()` function:
 ```cpp
 int main(int argc, char ** argv) {
    eos::sdk sdk;
@@ -102,7 +102,7 @@ class hello_world_agent : public eos::agent_handler {
    // ...
 };
 ```
-The first thing to notice is that the hello_world_agent inherits from [`eos::agent_handler`](https://github.com/aristanetworks/EosSdk/blob/master/eos/agent.h#L74). All agents should have at least one class that subclasses the `agent_handler`, as this handler provides agent-specific callbacks alerting you of startup, shutdown and configuration events. In many cases, your main class will inherit from several handlers, each providing specific `on_xxx()` callbacks that let you react to other network events. As our HelloWorld agent only cares about agent options, we only need to subclass from the `agent_handler`.
+The first thing to notice is that the hello_world_agent subclasses [`eos::agent_handler`](https://github.com/aristanetworks/EosSdk/blob/master/eos/agent.h#L74). All agents should have at least one class that inherits from the `agent_handler`, as this handler provides agent-specific callbacks alerting you of startup, shutdown and configuration events. In many cases, your main class will inherit from several handlers, each providing specific `on_xxx()` callbacks that let you react to other network events. As our HelloWorld agent only cares about agent options, we only need to subclass from the `agent_handler`.
 
 In the `hello_world_agent` constructor, we go ahead and initialize various elements:
 * our superclass, which takes an `eos::agent_mgr`...
