@@ -34,14 +34,13 @@ bash# sudo make install
 The recommended set of flags when building your code can be found in `build.sh`'s `CFLAGS` variable, and can be edited to include the compilation flags you prefer. Build output is saved in `config.log`, and will show relevant information in case of a compilation error.
 
 #### Building the Python bindings
-If you'd like to use the Python bindings, you will need SWIG installed. Then, invoke `build.sh` with the `--enable-python` flag:
+If you'd like to use Python, you can simply transfer your program to the switch, as the language does not require a compilation step. However, you may find it useful to generate the Python bindings locally so you can inspect the naming changes, run unit tests, or use pylint in your development environment. To do so, first install [SWIG](http://www.swig.org/) and then invoke `build.sh` with the `--enable-python` flag:
 ```bash
 bash# ./build.sh --enable-python
 bash# sudo make install
 bash# python -m "import eossdk; print eossdk.version"
 1.3.1
 ```
-The python bindings are already built and included with the `EosSdk.i686.rpm` extension, so there is no need to transfer any of the generated SWIG files (like `eossdk_wrap.cpp`).
 
 ## Building your agent
 After creating the library, you can build your agent:
@@ -50,4 +49,4 @@ bash# g++ -std=gnu++0x -o MyAgent MyAgent.cpp -leos
 ```
 You may pass additional compilation flags to g++.
 
-At this point, you now have a working C++ binary, and a real EOS agent! This binary can be unit-tested and even run locally, though it will do very little because the stubs implementation will not trigger many handlers. Once you copy to this executable to a switch with the [extension installed](https://github.com/aristanetworks/EosSdk/wiki/Downloading-and-Installing-the-SDK), you can run the agent and have it link against the underlying SDK implementation.
+At this point, you have a working C++ binary and a real EOS agent! This binary can be unit tested and even run locally. Currently the stubs only have minimal functionality, though, and are most useful when used in conjunction with a library that lets you externally trigger events, like [GoogleMock](https://code.google.com/p/googlemock/). Once you copy to this executable to a switch with the [extension installed](https://github.com/aristanetworks/EosSdk/wiki/Downloading-and-Installing-the-SDK), you can run the agent and have it link against the underlying SDK implementation.
