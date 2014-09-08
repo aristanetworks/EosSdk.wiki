@@ -50,3 +50,7 @@ bash# g++ -std=gnu++0x -o MyAgent MyAgent.cpp -leos
 You may pass additional compilation flags to g++.
 
 At this point, you have a working C++ binary and a real EOS agent! This binary can be unit tested and even run locally. Currently the stubs only have minimal functionality, though, so agents run locally will not do much. When used in conjunction with a library that lets you externally trigger events, like [GoogleMock](https://code.google.com/p/googlemock/), you can write tests that invoke any handlers you've overridden. Once you copy to this executable to a switch with the [extension installed](https://github.com/aristanetworks/EosSdk/wiki/Downloading-and-Installing-the-SDK), you can run the agent and it will link against the functional SDK implementation.
+
+#### Linking against other libraries
+You may wish to use third party libraries when writing your agent so you can externally developed code and open source projects. You can accomplish this in two ways. The first is to statically link
+against the library. This is fairly straightforward: when compiling your program, set the appropriate flags to link against the library statically, which will cause the third party libraries logic to be included in the resulting binary. The second approach is dynamic linking. This requires that the external library is also available on the switch, and thus should be packaged as an extension and installed before attempting to run the agent.
