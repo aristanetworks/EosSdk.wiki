@@ -33,6 +33,16 @@ bash# sudo make install
 ```
 The recommended set of flags when building your code can be found in `build.sh`'s `CFLAGS` variable, and can be edited to include the compilation flags you prefer. Build output is saved in `config.log`, and will show relevant information in case of a compilation error.
 
+#### Building the Python bindings
+If you'd like to use the Python bindings, you will need SWIG installed. Then, invoke `build.sh` with the `--enable-python` flag:
+```bash
+bash# ./build.sh --enable-python
+bash# sudo make install
+bash# python -m "import eossdk; print eossdk.version"
+1.3.1
+```
+The python bindings are already built and included with the `EosSdk.i686.rpm` extension, so there is no need to transfer any of the generated SWIG files (like `eossdk_wrap.cpp`).
+
 ### Building your agent
 After creating the library, you can build your agent:
 ```
