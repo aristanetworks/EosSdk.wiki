@@ -1,4 +1,4 @@
-## The EOS SDK guide
+# The EOS SDK guide
 * [Overview](https://github.com/aristanetworks/EosSdk/wiki)
 * [Quickstart](https://github.com/aristanetworks/EosSdk/wiki/Quickstart:-Hello-World)
 
