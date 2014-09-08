@@ -43,7 +43,7 @@ bash# python -m "import eossdk; print eossdk.version"
 ```
 The python bindings are already built and included with the `EosSdk.i686.rpm` extension, so there is no need to transfer any of the generated SWIG files (like `eossdk_wrap.cpp`).
 
-### Building your agent
+## Building your agent
 After creating the library, you can build your agent:
 ```
 bash# g++ -std=gnu++0x -o MyAgent MyAgent.cpp -leos
