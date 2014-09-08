@@ -7,6 +7,7 @@ This [GitHub repository](https://github.com/aristanetworks/EosSdk/) contains the
 
 ## Set up
 In order to compile C++ programs, you will need a 32-bit Linux system that has the following software installed:
+
 Component | Minimum Version
 ----- | ----
 g++ | 4.5.1
