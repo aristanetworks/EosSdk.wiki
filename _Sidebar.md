@@ -4,4 +4,4 @@
 
 ## Development
 * [Installing the SDK](https://github.com/aristanetworks/EosSdk/wiki/Downloading-and-Installing-the-SDK)
-* [Building an agent](https://github.com/aristanetworks/EosSdk/wiki/Build-and-Development-Environment)
+* [Build and devel environments](https://github.com/aristanetworks/EosSdk/wiki/Build-and-Development-Environment)
