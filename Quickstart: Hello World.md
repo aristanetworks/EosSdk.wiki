@@ -1,11 +1,11 @@
 # EOS SDK Quick Start: a Hello World Agent
 ## Introduction
-This tutorial will walk you through building, installing, and running your first EOS SDK agent. By the end of this page, you will have created an agent that will say 'Hello' to a name configured via the CLI, and thereby redefining the term "Social Networking." This program, although simple, demonstrates the lifecycle of an agent along with various components of the SDK. We'll first walk you through creating the agent executable, then explain how to run your agent, and, finally, a walkthrough of the EOS SDK code. If you'd like to explore the code without setting running the switch, skip to the [usage](#running-your-agent) or [code explanation](#anatomy-of-the-helloworld-agent) sections.
+This tutorial will walk you through building, installing, and running your first EOS SDK agent. By the end of this page, you will have created an agent that will say 'Hello' to a name configured via the CLI, and thereby redefining the term "Social Networking." This program, although simple, demonstrates the lifecycle of an agent along with various components of the SDK. We'll first walk you through creating the agent executable, then explain how to run your agent, and, finally, a walkthrough of the EOS SDK code. If you'd like to explore the code without setting running the switch, skip the Getting Started section.
 
 The complete code for the agent can be found in the examples directory, at [HelloWorld.cpp](<<<<<) for the C++ version of the agent, and [HelloWorld.py](<<<<<) for the Python implementation. Note that you can easily access the raw versions of the example files (for easy `wget` or `scp` access) by clicking the 'Raw' link in the upper right of each file's GitHub page.
 
 ## Getting Started
-First, we'll need an EOS instance where we can run our new agent. That means we'll need either a vEOS virtual machine or a physical switch. We then need to install the EOS SDK RPM, which contains the binary implementation of the SDK. Follow the [download an installation instructions](https://github.com/aristanetworks/EosSdk/wiki/Downloading-and-Installing-the-SDK) for information on how to complete both of these steps.
+First, we'll need an EOS instance where we can run our new agent. That means we'll need either a vEOS virtual machine or a physical switch. We then need to install the EOS SDK RPM, which contains the binary implementation of the SDK. Follow the [download and installation instructions](https://github.com/aristanetworks/EosSdk/wiki/Downloading-and-Installing-the-SDK) for information on how to complete both of these steps.
 
 ### Building your agent
 If you want to use the Python version of the agent, there is no need to build anything. All you need to do is copy the script to the switch:
@@ -18,7 +18,7 @@ Then, copy the [HelloWorld.cpp](https://raw.github.com/aristanetworks/EosSdk/blo
 ```bash
 bash# g++ -std=gnu++0x -o HelloWorldBinary HelloWorld.cpp -leos
 ```
-This will create an executable named `HelloWorldBinary` in your current directory. Copy that file to your switch's /mnt/flash/ directory.
+which will create an executable named `HelloWorldBinary` in your current directory. Copy that file to your switch's /mnt/flash/ directory.
 
 ## Running your Agent
 Now that we have a switch with the SDK installed along with an agent executable, let's run the agent!
@@ -78,7 +78,7 @@ greeting       Adios!
 In this section, we will explore the code behind the HelloWorld C++ agent. The same explanations hold for the Python variant.
 
 ### In the beginning...
-The agent executable first runs when you enter `no shutdown` via the CLI. At this point, ProcMgr starts up an instance of your agent, using the command stored in the `exec` CLI. As we set `exec` to the path of our executable, ProcMgr will run this file, which, like all C++ programs, begins execution at the `main()` function:
+The agent executable first runs when you enter `no shutdown` via the CLI. At this point, ProcMgr starts up an instance of your agent, using the command stored in the `exec` CLI. As we game `exec` a path to our executable, ProcMgr will just directly run the agent, and thus, will first hit the `main()` function:
 ```cpp
 int main(int argc, char ** argv) {
    eos::sdk sdk;
@@ -102,7 +102,7 @@ class hello_world_agent : public eos::agent_handler {
    // ...
 };
 ```
-The first thing to notice is that the hello_world_agent subclasses [`eos::agent_handler`](https://github.com/aristanetworks/EosSdk/blob/master/eos/agent.h#L74). All agents should have at least one class that inherits from the `agent_handler`, as this handler provides agent-specific callbacks alerting you of startup, shutdown and configuration events. In many cases, your main class will inherit from several handlers, each providing specific `on_xxx()` callbacks that let you react to other network events. As our HelloWorld agent only cares about agent options, we only need to subclass from the `agent_handler`.
+The first thing to notice is that the hello_world_agent inherits from [`eos::agent_handler`](https://github.com/aristanetworks/EosSdk/blob/master/eos/agent.h#L74). All agents should have at least one class that subclasses the `agent_handler`, as this handler provides agent-specific callbacks alerting you of startup, shutdown and configuration events. In many cases, your main class will inherit from several handlers, each providing specific `on_xxx()` callbacks that let you react to other network events. As our HelloWorld agent only cares about agent options, we only need to subclass from the `agent_handler`.
 
 In the `hello_world_agent` constructor, we go ahead and initialize various elements:
 * our superclass, which takes an `eos::agent_mgr`...
@@ -134,7 +134,7 @@ You may wonder when any initial state could have been created. There are many wa
 * A stateful switchover event happened, meaning that control transferred from one supervisor to another on a modular system. To your agent, this just looks like an agent restart where state already was set.
 * Your agent was buggy and crashed, causing ProcMgr to restart it.
 * Someone, or some other program, set that state in Sysdb.
-* One of many other causes.
+* Or one of many other causes.
 
 In any case, your agent was started, and needs to make sure it can sanely handle what is already in Sysdb. At this point, there is nothing more to do so we return control to the event loop and wait for another event to occur.
 
@@ -159,7 +159,7 @@ Let's assume the co-inventor of Ethernet now enters his name at the EOS CLI: `op
 ```
 This method is straightforward: if the 'name' option changed, we go ahead and update the greeting appropriately. We then return to the event loop to await further notifications.
 
-The last piece of functionality is the cleanup mechanism. If this agent is ever `shutdown` from the CLI, we are given the chance to cleanup any status. Note that this cleanup is not guaranteed to run: the underlying agent process could be abruptly terminated by the system for any number of reasons. However, if we are cleanly disabled, the `agent_handler`'s `on_enabled` callback will fire:
+The last piece of this function is the cleanup mechanism. If this agent is ever `shutdown`, we are given the chance to cleanup any status. Note that this cleanup is not guaranteed to run: the underlying agent process could be abruptly terminated by the system for any number of reasons. However, if we are cleanly disabled, the `agent_handler`'s `on_enabled` callback will fire:
 ```cpp
    void on_agent_enabled(bool enabled) {
       if (!enabled) {
@@ -170,6 +170,6 @@ The last piece of functionality is the cleanup mechanism. If this agent is ever 
    }
 ```
 
-In this case we don't have to do much: we just publish a goodbye message and alert the `agent_mgr` that we have completed cleanup. Under the hood, the SDK then exits the event loop and the process exits.
+In this case we don't have to do much: we just publish a goodbye message and alert the agent_mgr that we have completed cleanup. Under the hood, the SDK then exits the event loop and the process exits.
 
 Congratulations on finishing your first walkthrough of an EOS SDK agent!
