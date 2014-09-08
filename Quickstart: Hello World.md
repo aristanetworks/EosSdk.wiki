@@ -134,7 +134,7 @@ You may wonder when any initial state could have been created. There are many wa
 * A stateful switchover event happened, meaning that control transferred from one supervisor to another on a modular system. To your agent, this just looks like an agent restart where state already was set.
 * Your agent was buggy and crashed, causing ProcMgr to restart it.
 * Someone, or some other program, set that state in Sysdb.
-* Or one of many other causes.
+* One of many other causes.
 
 In any case, your agent was started, and needs to make sure it can sanely handle what is already in Sysdb. At this point, there is nothing more to do so we return control to the event loop and wait for another event to occur.
 
@@ -159,7 +159,7 @@ Let's assume the co-inventor of Ethernet now enters his name at the EOS CLI: `op
 ```
 This method is straightforward: if the 'name' option changed, we go ahead and update the greeting appropriately. We then return to the event loop to await further notifications.
 
-The last piece of this function is the cleanup mechanism. If this agent is ever `shutdown`, we are given the chance to cleanup any status. Note that this cleanup is not guaranteed to run: the underlying agent process could be abruptly terminated by the system for any number of reasons. However, if we are cleanly disabled, the `agent_handler`'s `on_enabled` callback will fire:
+The last piece of functionality is the cleanup mechanism. If this agent is ever `shutdown` from the CLI, we are given the chance to cleanup any status. Note that this cleanup is not guaranteed to run: the underlying agent process could be abruptly terminated by the system for any number of reasons. However, if we are cleanly disabled, the `agent_handler`'s `on_enabled` callback will fire:
 ```cpp
    void on_agent_enabled(bool enabled) {
       if (!enabled) {
