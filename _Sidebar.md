@@ -1,7 +1,7 @@
 ## The [EOS SDK](https://github.com/aristanetworks/EosSdk/wiki) guide
 
-### [Quickstart](https://github.com/aristanetworks/EosSdk/wiki/Quickstart:-Hello-World)
+#### [Quickstart](https://github.com/aristanetworks/EosSdk/wiki/Quickstart:-Hello-World)
 
-### Development
+#### Development
 * [Installing the SDK](https://github.com/aristanetworks/EosSdk/wiki/Downloading-and-Installing-the-SDK)
 * [Building an agent](https://github.com/aristanetworks/EosSdk/wiki/Build-and-Development-Environment)
