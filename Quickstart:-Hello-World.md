@@ -58,7 +58,7 @@ Data           Value
 -------------- ----------------------
 greeting       Hello Robert Metcalfe!
 ```
-And, *ta-da*, our agent said instantly reacted to the `name` option and said "hi". Feel free to change your name via the `option name value <new-name>` command and remove your name via `no option name`, and observe how your newly created social network responds. When we're finished, we can stop our agent using the `shutdown` command:
+And, *ta-da*, our agent reacted to the `name` option and said "hi". Feel free to change your name via the `option name value <new-name>` command and remove your name via `no option name`, and observe how your newly created social network responds. When we're finished, we can stop our agent using the `shutdown` command:
 ```bash
 switch(config-daemon-HelloWorldAgent)# shutdown
 switch(config-daemon-HelloWorldAgent)# show daemon
