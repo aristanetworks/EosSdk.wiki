@@ -18,7 +18,7 @@ Then, copy the [HelloWorld.cpp](https://raw.github.com/aristanetworks/EosSdk/blo
 ```bash
 bash# g++ -std=gnu++0x -o HelloWorldBinary HelloWorld.cpp -leos
 ```
-which will create an executable named `HelloWorldBinary` in your current directory. Copy that file to your switch's /mnt/flash/ directory.
+which will create an executable named `HelloWorldBinary` in your current directory. Copy that file to your switch's `/mnt/flash` directory.
 
 ## Running your Agent
 Now that we have a switch with the SDK installed along with an agent executable, let's run the agent!
