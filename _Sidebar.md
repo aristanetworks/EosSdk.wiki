@@ -1,5 +1,5 @@
 # The EOS SDK guide
-* [[Introduction|Introducing EOS SDK]]
+* [[Introduction|Home]]
 * [[Quickstart|Quickstart: Hello World]]
 
 ## Development
