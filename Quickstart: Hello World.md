@@ -78,7 +78,7 @@ greeting       Adios!
 In this section, we will explore the code behind the HelloWorld C++ agent. The same explanations hold for the Python variant.
 
 ### In the beginning...
-The agent executable first runs when you enter `no shutdown` via the CLI. At this point, ProcMgr starts up an instance of your agent, using the command stored in the `exec` CLI. As we game `exec` a path to our executable, ProcMgr will just directly run the agent, and thus, will first hit the `main()` function:
+The agent executable first runs when you enter `no shutdown` via the CLI. At this point, ProcMgr starts up an instance of your agent, using the command stored in the `exec` CLI. As we gave `exec` a path to our executable, ProcMgr will just directly run the agent, and thus, will first hit the `main()` function:
 ```cpp
 int main(int argc, char ** argv) {
    eos::sdk sdk;
