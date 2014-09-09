@@ -102,7 +102,7 @@ class hello_world_agent : public eos::agent_handler {
    // ...
 };
 ```
-The first thing to notice is that the hello_world_agent inherits from [`eos::agent_handler`](https://github.com/aristanetworks/EosSdk/blob/master/eos/agent.h#L74). All agents should have at least one class that subclasses the `agent_handler`, as this handler provides agent-specific callbacks alerting you of startup, shutdown and configuration events. In many cases, your main class will inherit from several handlers, each providing specific `on_xxx()` callbacks that let you react to other network events. As our HelloWorld agent only cares about agent options, we only need to subclass from the `agent_handler`.
+The first thing to notice is that the hello_world_agent inherits from [`eos::agent_handler`](https://github.com/aristanetworks/EosSdk/blob/master/eos/agent.h#L74). All agents should have at least one class that subclasses the `agent_handler`, as this handler provides agent-specific callbacks alerting you of startup, shutdown and configuration events. In many cases, your main class will inherit from several handlers, each providing specific `on_xxx()` callbacks that let you react to other events. As our HelloWorld agent only cares about agent options, we only need to subclass from the `agent_handler`.
 
 In the `hello_world_agent` constructor, we go ahead and initialize various elements:
 * our superclass, which takes an `eos::agent_mgr`...
