@@ -10,7 +10,7 @@ First, we'll need an EOS instance where we can run our new agent. That means we'
 ### Building your agent
 If you want to use the Python version of the agent, there is no need to build anything. All you need to do is copy the script to the switch:
 ```bash
-switch# copy https://raw.github.com/aristanetworks/EosSdk/blob/master/examples/HelloWorld.py mnt/flash/HelloWorld.py
+switch# copy https://raw.github.com/aristanetworks/EosSdk/blob/master/examples/HelloWorld.py file:/mnt/flash
 ```
 
 For the C++ version of the agent, you'll need a 32-bit Linux environment with the stubs tarball downloaded, unpacked, and built. See [Building your agent](<<<<) for more information on setting up your build environment. 
