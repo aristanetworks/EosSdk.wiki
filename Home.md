@@ -8,8 +8,8 @@ Programs that use the SDK are extremely powerful and flexible; you can use the f
 * Apply variable configuration based off of a neighbor's LLDP properties
 * Implement custom routing or tunneling protocols using IP routes, MPLS actions, and more
 * Protect against DDoS attacks through selective flow-based filtering
-* On-box counter aggregation that periodically sends fine-grained counter data to another server, thereby avoiding slow and brittle SNMP monitoring solutions.
-* Much, much more.
+* Aggregate counters locally and periodically send fine-grained counter data to another server, thereby avoiding slow and brittle SNMP monitoring solutions.
+* ... and so much more.
 
 All of these options are possible because EOS SDK uses the same fundamental building blocks as built-in Arista agents, meaning your custom code inherits all of EOS's reliability and flexibility features for free. Thanks to a modular architecture and unfettered access to the underlying Linux system, SDK agents integrate seamlessly with custom CLIs, configure replace, hitless supervisor failover, compatibility across all Arista platforms, system logging, resource management, and more. 
 
