@@ -1,0 +1,3 @@
+# Introduction
+
+EOS SDK's power derives from its direct connection to Sysdb. If you are not yet familiar with EOS, you may find it useful to read an [[overview of the system's architecture]] before continuing. Because agents interact with Sysdb by manipulating _state_ as opposed to calling functions, they writing clean, resilient, and reactive code comes much more naturally than relying on an RPC framework. This document will explain an agent's lifecycle and the common paradigms that result from this state-driven architecture, along with the various components and idioms that the SDK uses to interact with the underlying datastore. 
