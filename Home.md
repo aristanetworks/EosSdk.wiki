@@ -4,9 +4,9 @@ The EOS Software Development Kit (EOS SDK) lets you program native, high-perform
 Programs that use the SDK are extremely powerful and flexible; you can use the functionality the SDK exposes to produce a diverse set of applications. For example, you can build agents that:
 * Provide fault tolerance by reacting to congestion events and link failures
 * Connect to a centralized server or controller for persistent, unified device management.
-* Dynamically prioritize traffic with Quality of Service (QoS) controls according to the time of day or expected maintenance windows.
-* Monitor network health by sending probe packets and measuring their latency variance.
-* Apply variable configuration based off of a neighbor's LLDP properties
+* Monitor network health by sending probe packets and measuring their latency and RTT variance.
+* Programmatically handle VM migrations by adding and removing ACLs and QoS policies.
+* Apply variable switchport configuration based off of a neighbor's LLDP properties
 * Implement custom routing or tunneling protocols using IP routes, MPLS actions, and more
 * Protect against DDoS attacks through selective flow-based filtering
 * Aggregate counters locally and periodically send fine-grained counter data to another server, thereby avoiding slow and brittle SNMP monitoring solutions.
