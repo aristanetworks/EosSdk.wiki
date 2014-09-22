@@ -5,7 +5,7 @@ This tutorial will walk you through building, installing, and running your first
 The complete code for the agent can be found in the examples directory, at [HelloWorld.cpp](<<<<<) for the C++ version of the agent, and [HelloWorld.py](<<<<<) for the Python implementation. Note that you can easily access the raw versions of the example files (for easy `wget` or `scp` access) by clicking the 'Raw' link in the upper right of each file's GitHub page.
 
 ## Getting Started
-First, we'll need an EOS instance where we can run our new agent. That means we'll need either a vEOS virtual machine or a physical switch. We then need to install the EOS SDK RPM, which contains the binary implementation of the SDK. Follow the [download and installation instructions](https://github.com/aristanetworks/EosSdk/wiki/Downloading-and-Installing-the-SDK) for information on how to complete both of these steps.
+First, we'll need an EOS instance where we can run our new agent. That means we'll need either a vEOS virtual machine or a physical switch. We then need to install the EOS SDK RPM, which contains the binary implementation of the SDK. Follow the [[download and installation instructions|Downloading and Installing the SDK]] for information on how to complete both of these steps.
 
 ### Building your agent
 If you want to use the Python version of the agent, there is no need to build anything. All you need to do is copy the script to the switch:
@@ -13,7 +13,7 @@ If you want to use the Python version of the agent, there is no need to build an
 switch# copy https://raw.github.com/aristanetworks/EosSdk/blob/master/examples/HelloWorld.py file:/mnt/flash
 ```
 
-For the C++ version of the agent, you'll need a 32-bit Linux environment with the stubs tarball downloaded, unpacked, and built. See [Building your agent](https://github.com/aristanetworks/EosSdk/wiki/Build-and-Development-Environment#building-your-agent) for more information on setting up your build environment. 
+For the C++ version of the agent, you'll need a 32-bit Linux environment with the stubs tarball downloaded, unpacked, and built. See the [[instructions on building your agent|Build-and-Development-Environment]] for more information on setting up your build environment. 
 Then, copy the [HelloWorld.cpp](https://raw.github.com/aristanetworks/EosSdk/blob/master/examples/HelloWorld.cpp) file to your build directory and run:
 ```bash
 bash# g++ -std=gnu++0x -o HelloWorldBinary HelloWorld.cpp -leos
