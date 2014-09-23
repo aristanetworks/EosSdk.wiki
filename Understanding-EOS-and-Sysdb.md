@@ -23,7 +23,7 @@ The goal of Sysdb is to synchronize state across the different agents. So for in
 
 ![](http://f.cl.ly/items/2e023P0N0M1r1v1Q2v21/Simple%20agent%20diagram.png)
 
-State update notifications are thus propagated across the system in eventually consistent fashion, meaning that when one agent updates its own data, the rest of the system will get the memo “eventually” (within a certain bound of time) and ultimately everybody should converge and be on the same page.
+State update notifications are thus propagated across the system in an eventually consistent fashion, meaning that when one agent updates its own data, the rest of the system will get the memo “eventually” (within a certain bound of time) and ultimately everybody should converge and be on the same page.
 
 ![](http://f.cl.ly/items/2A2f0C272X1Z3H161D0a/EOS%20(4).png)
 
