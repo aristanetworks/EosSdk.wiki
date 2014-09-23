@@ -15,6 +15,8 @@ This sort of software also is much worse at fault containment. Processes that ar
 
 Enter Sysdb, a small in-memory system that’s somewhat like a database, or a file system, or a message bus, depending on how you see it. All the state that needs to be acted on by agents is stored in Sysdb, and each agent materializes a view of a subset of Sysdb that is relevant to its activities. For instance the LED Driver cares about the status of the ports, but doesn’t care about the routing table, therefore it loads only the portion of the state hierarchy that contains the interface statuses.
 
+![](http://f.cl.ly/items/0E2s3q3Z2K1d2B3Q2Y21/SysdbState.png)
+
 The goal of Sysdb is to synchronize state across the different agents. So for instance when the ASIC Driver updates its state regarding an interface going down, that update would be reflected in Sysdb, and then from there on that update would propagate down to all the other agents that care about interface statuses, such as is the case for the LED Driver. Upon receiving the state update, the LED Driver would get a chance to react to the fact that the interface went down, so it can switch off the LED in a timely fashion.
 
 ![](http://f.cl.ly/items/2e023P0N0M1r1v1Q2v21/Simple%20agent%20diagram.png)
