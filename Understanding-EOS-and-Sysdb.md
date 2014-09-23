@@ -13,7 +13,7 @@ This sort of software also is much worse at fault containment. Processes that ar
 
 ![](http://f.cl.ly/items/1d0P3p291D1O1E2R0a1n/Complex.png)
 
-Enter Sysdb, a small in-memory system that’s somewhat like a database, or a file system, or a message bus, depending on how you see it. All the state that needs to be acted on by agents is stored in Sysdb, and each agent materializes a view of a subset of Sysdb that is relevant to its activities. For instance the LED Driver cares about the status of the ports, but doesn’t care about the routing table, therefore it loads only the portion of the state hierarchy that contains the interface statuses.
+Enter Sysdb, a small in-memory system that’s somewhat like a database, or a file system, or a message bus, depending on how you see it. All the state that needs to be acted on by agents is stored in Sysdb, and each agent materializes a view of a subset of Sysdb that is relevant to its activities. For instance, the LED Driver cares about the status of the ports, but doesn’t care about the routing table, therefore it loads only the portion of the state hierarchy that contains the interface statuses.
 
 ![](http://f.cl.ly/items/0E2s3q3Z2K1d2B3Q2Y21/SysdbState.png)
 
