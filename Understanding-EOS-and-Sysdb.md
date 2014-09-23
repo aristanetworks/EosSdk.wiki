@@ -9,9 +9,9 @@ Having one part of the system (e.g. the ASIC Driver) explicitly call another par
 
 However, this quickly leads to unmaintainable spaghetti code, inconsistent APIs between the various agents, and complex dependencies regarding which agent should call which other agent under what circumstances.  Writing software this way is not only tedious and error prone, it also just doesn’t scale as the number of agents keeps increasing.
 
-![](http://f.cl.ly/items/1d0P3p291D1O1E2R0a1n/Complex.png)
-
 This sort of software also is much worse at fault containment. Processes that are slow or buggy cause hangs and crashes in entirely unrelated agents. For example, if the Routing agent is busy processing updates from BGP, static route updates from the CLI may be stuck in a queue waiting to be handled. If one of the processes crash, that user's configuration is lost. Attempts to fix this with more intricate message passing only intertwines the two distinct processes even further and leads to a less reliable OS; meaning a crash in process A will cause a crash in process B, and a delay in process X will cause a hang in process Y. Because switches maintain very complex state machines, the web of inter-process dependencies is dense and intertwined, and these cascading failures can completely disrupt operation of the device.
+
+![](http://f.cl.ly/items/1d0P3p291D1O1E2R0a1n/Complex.png)
 
 Enter Sysdb, a small in-memory system that’s somewhat like a database, or a file system, or a message bus, depending on how you see it. All the state that needs to be acted on by agents is stored in Sysdb, and each agent materializes a view of a subset of Sysdb that is relevant to its activities. For instance the LED Driver cares about the status of the ports, but doesn’t care about the routing table, therefore it loads only the portion of the state hierarchy that contains the interface statuses.
 
