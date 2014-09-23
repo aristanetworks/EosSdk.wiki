@@ -3,7 +3,7 @@ EOS is composed of a number of processes, called "agents", each fulfilling one s
 
 Now all those processes need to work in concert so that, for instance, when a port goes down, the LED for that port on the front panel gets switched off. So the "LED Driver" process needs to know whenever a port goes up or down, which is something managed by the "ASIC Driver" process.
 
-### But first, the wrong way to solve inter-process communication
+#### But first, the wrong way to solve inter-process communication
 Having one part of the system (e.g. the ASIC Driver) explicitly call another part of the system (e.g. the LED Driver) to alert it that something changed is one solution to the problem:
 
 ![](http://f.cl.ly/items/1v0v3i3h0g3v2I3o461g/SimpleInterprocess.png)
@@ -14,7 +14,7 @@ This sort of software also is much worse at fault containment. Processes that ar
 
 ![](http://f.cl.ly/items/1d0P3p291D1O1E2R0a1n/Complex.png)
 
-### EOS's architecture
+#### EOS's architecture
 Enter Sysdb, a small in-memory system that’s somewhat like a database, or a file system, or a message bus, depending on how you see it. All the state that needs to be acted on by agents is stored in Sysdb, and each agent materializes a view of a subset of Sysdb that is relevant to its activities. For instance, the LED Driver cares about the status of the ports, but doesn’t care about the routing table, therefore it loads only the portion of the state hierarchy that contains the interface statuses.
 
 ![](http://f.cl.ly/items/0E2s3q3Z2K1d2B3Q2Y21/SysdbState.png)
