@@ -27,8 +27,8 @@ State update notifications are thus propagated across the system in eventually c
 
 ![](http://f.cl.ly/items/2A2f0C272X1Z3H161D0a/EOS%20(4).png)
 
-This state update notification mechanism is at the heart of all the software we write, because all of the interesting “business logic” happens as a side effect of some piece of state changing. The LED Driver switches the LED off as a result of handling a state update notifying it that the port went down, not because anything else in the system otherwise called or poked the LED Driver in any explicit way. In other words, *the state _is_ the API*. Everything happens as a side effect of state changing
+This state update notification mechanism is at the heart of all the software we write, because all of the interesting “business logic” happens as a side effect of some piece of state changing. The LED Driver switches the LED off as a result of handling a state update notifying it that the port went down, not because anything else in the system otherwise called or poked the LED Driver in any explicit way. In other words, **the state _is_ the API**. Everything happens as a side effect of state changing.
 
 Storing all the state in Sysdb also brings in another significant advantage: when an agent crashes or otherwise restarts, most of its state is preserved, by virtue of being in Sysdb. When the agent starts up again, it will reconnect to Sysdb, and retrieve its state however it was left in Sysdb before restarting. Additionally this restart is completely invisible to any other agent, since no two agents communicate directly. This means that agent crashes are significantly less severe, and that the software encoding the agent's logic can be seamlessly updated with no downtime.
 
-_Now that you have a better understanding of EOS's architecture, go ahead and read the [[an EOS SDK agent's lifecycle|Using-the-SDK]]_
+_Now that you have a better understanding of EOS's architecture, go ahead and read about [[an EOS SDK agent's lifecycle|Using-the-SDK]]_
