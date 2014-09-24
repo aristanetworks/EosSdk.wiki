@@ -1,6 +1,6 @@
 ## Introduction
 
-EOS SDK's power derives from its direct connection to Sysdb. If you are not yet familiar with EOS, you may find it useful to read an [[overview of the system's architecture]] before continuing. Because agents interact with Sysdb by manipulating _state_ as opposed to calling functions, writing clean, resilient, and reactive code comes much more naturally than relying on an RPC framework. This document will explain an agent's lifecycle and the common paradigms that result from this state-driven architecture. 
+EOS SDK's power derives from its direct connection to Sysdb. If you are not yet familiar with EOS, you may find it useful to read an [[overview of the system's architecture]] before continuing. Because agents interact with Sysdb by manipulating _state_ as opposed to calling functions, users can write clean, resilient, and reactive code much more naturally than relying on an RPC framework. This document will explain an agent's lifecycle and the common paradigms that result from this state-driven architecture. 
 
 _Note that this tutorial is focused on long-lived agents where EOS SDK controls the underlying event loop. To write SDK scripts that simply get or set some state and then exit, or for programs that maintain their own event loop, see documentation on [[alternate event loops]]. Even for these applications, most of this document will remain relevant._
 
