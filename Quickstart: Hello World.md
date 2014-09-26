@@ -126,7 +126,7 @@ Before this point, our program has simply been a C++ class that has no connectio
    }
 ```
 
-The first thing we do upon initialization is check if Sysdb already has any relevant state set. For our agent, we just care if somebody has told us their name, so we go and ask the agent_mgr for the value corresponding to the agent_option called "name". If the option is not set, the call to `agent_option` will result in an empty string (as documented in [`agent.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/agent.h)), so we'll just set a welcome message by calling `status_set` (also documented in [`agent.h`  (https://github.com/aristanetworks/EosSdk/blob/master/eos/agent.h)). Otherwise, there was already a name set, so we jump to the on_agent_option logic, which handles handles the agent name.
+The first thing we do upon initialization is check if Sysdb already has any relevant state set. For our agent, we just care if somebody has told us their name, so we go and ask the agent_mgr for the value corresponding to the agent_option called "name". If the option is not set, the call to `agent_option` will result in an empty string (as documented in [`agent.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/agent.h)), so we'll just set a welcome message by calling `status_set` (also documented in [`agent.h`] (https://github.com/aristanetworks/EosSdk/blob/master/eos/agent.h)). Otherwise, there was already a name set, so we jump to the on_agent_option logic, which handles handles the agent name.
 
 You may wonder when any initial state could have been created. There are many ways that this could have happened:
 * The user may have set the `name` option before running `no shutdown` from the CLI, thus seeding Sysdb with a name already.
