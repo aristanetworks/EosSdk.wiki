@@ -19,22 +19,39 @@ The `sdk.get_intf_mgr()` call returns a pointer to the corresponding `intf_mgr` 
 
 Note that this `mgr` class is not usable directly after it is grabbed. The `interface_mgr` will remain in an un-initialized state until the `on_initialized` callback is run. If you attempt to use the manager before it is initialized, a `eos::error` will be thrown, alerting you that the `mgr` is not yet usable.
 
-The reason for this two-step initialization process is because the SDK only keeps portions of the state hierarchy that the agent will need. When you first call `get_intf_mgr`, we note that you are interested in interface state. Then, when you start the `main_loop`, we go ahead and synchronize all of the necessary state hierarchy from Sysdb. This process is described in further detail in the [[EOS architecture]] and [[agent lifecycle]] documents.
+The reason for this two-step initialization process is because the SDK only keeps portions of the state hierarchy that the agent will need. When you first call `get_intf_mgr`, we note that you are interested in interface state. Then, when you start the `main_loop`, the SDK is able to synchronize all of the necessary state hierarchy from Sysdb and register for future state updates. This process is described in further detail in the [[EOS architecture]] and [[agent lifecycle]] documents.
 
-
-
-Assume we want to check if an interface is configured to be enabled. The `intf_mgr` provides the following method:
+Once the manager is initialized, you are able to call its various methods. As an example, assume your agent needs to check if an interface is configured to be enabled. The `intf_mgr` provides the following method:
 ```cpp
 /// Returns true if the given interface is configured to be enabled
 virtual bool admin_enabled(intf_id_t) const = 0;                   
 ```
+As the comment describes, this `const` method retrieves the "enabled" state of the interface, and can be used as follows:
+```cpp
+eos::intf_id_t et1("Ethernet1");
+bool enabled = interface_mgr->admin_enabled(et1);
+if (enabled) {
+   printf("Ethernet1 is enabled!");
+} else {
+   printf("Ethernet1 is disabled :(");
+}
+```
+Note that this method, like all SDK "getter" methods pulls data from the its local copy of the state hierarchy, and never block.
 
-- how to get hold of the object. singleton
-- when is it valid
--
+Managers often provide "setter" methods to change state in Sysdb, too. For example, if you wish to administratively disable an interface, you use `intf_mgr`'s `admin_enabled_is` method:
+```cpp
+/// Configures the enabled status of the interface 
+virtual void admin_enabled_is(intf_id_t, bool) = 0;
+```
+And call it as follows:
+```cpp
+interface_mgr->admin_enabled_is(et1, false);
+```
+This invocation updates your agent's local state and immediately returns to your program. When your agent eventually yields control to the event loop, the updated state is serialized to Sysdb, where it will then be pushed to all other agents.
 
-#### Naming
-set vs  is
+*A note on naming conventions:* "getter" methods are named directly after the data they are accessing—so `xxx()` implies a method that will return the `xxx` data. Setters are usually suffixed with `_is`, though if the setter is applied to a member of a collection, it is suffixed with `_set`. Thus, `xxx_is("new value")` will set `xxx` to `"new value"`, while `xxx_set("some key", "new value")` will insert `"new value"` in the `xxx` collection, indexed by `"some key"`.
+
+Managers commonly expose a number of other functions, like `exists()` to check if a member exists in a collection, or `xxx_iter()` to get an iterator object that can trace over each member of a collection. Other standard functions are described [[below|Common SDK Idioms and paradigms]].
 
 ### Handlers
 
