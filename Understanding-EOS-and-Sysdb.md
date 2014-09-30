@@ -23,13 +23,13 @@ The goal of Sysdb is to synchronize state across the different agents, so that t
 
 ![](http://f.cl.ly/items/2e023P0N0M1r1v1Q2v21/Simple%20agent%20diagram.png)
 
-1. The ASIC driver notices that, say, `Ethernet14`'s transceiver has been removed.
-2. It then updates its local state hierarchy, setting `interface/status/Ethernet14/oper_status` to `not connected`
+1. The ASIC driver notices that, say, `Ethernet1`'s transceiver has been removed.
+2. It then updates its local state hierarchy, setting `interface/status/Ethernet1/oper_status` to `not connected`
 3. The underlying agent infrastructure enqueues a state update message on it's connection to Sysdb.
-4. Sysdb reads the state update off of its end of the connection and updates its state hierarchy appropriately. At this point, both Sysdb and the ASIC driver know that `Ethernet14` is not connected
+4. Sysdb reads the state update off of its end of the connection and updates its state hierarchy appropriately. At this point, both Sysdb and the ASIC driver know that `Ethernet1` is not connected
 5. Sysdb sends this state update to every other agent who has registered interest in that state update.
 6. The LED agent, which registered interest in interface state at start-up, reads the update off of its connection to Sysdb and updates its copy of the interface state hierarchy.
-7. This triggers a callback so the agent can switch off the little light, indicating that signal on `Ethernet14` was lost.
+7. This triggers a callback so the agent can switch off the little light, indicating that signal on `Ethernet1` was lost.
 
 State update notifications are thus propagated across the system in an eventually consistent fashion, meaning that when one agent updates its own data, the rest of the system will get the memo “eventually” (within a certain bound of time) and ultimately everybody should converge and be on the same page. However, all of these updates happen extremely quickly, so the LED agent is notified of the new state in fractions of a moment after the ASIC driver notices that the transceiver was removed. However, this process also allows the system to operate at scale. If any of the agents get wedged, crash, or just operate inefficiently, no other components are affected.
 
