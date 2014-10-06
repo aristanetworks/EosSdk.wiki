@@ -17,7 +17,7 @@ eos::intf_mgr * interface_mgr = sdk.get_intf_mgr()
 ```
 The `sdk.get_intf_mgr()` call returns a pointer to the corresponding `intf_mgr` class and registers this manager as "requested". If called again, it will simply return the same pointer.
 
-Note that this `mgr` class is not usable directly after it is grabbed. The `interface_mgr` will remain in an un-initialized state until the `on_initialized` callback is run. If you attempt to use the manager before it is initialized, a `eos::error` will be thrown, alerting you that the `mgr` is not yet usable.
+Note that this `mgr` class is not usable directly after it is grabbed. The `interface_mgr` will remain in an un-initialized state until the `on_initialized` callback is run. If you attempt to use the manager before it is initialized, a `eos::error` will be thrown, alerting you that the `mgr` is not yet usable. If you wish to register use of a manager without storing a reference to it, you may use the `init_xxx_mgr` function before entering hte mainloop, e.g. `sdk.init_intf_mgr()`.
 
 The reason for this two-step initialization process is because the SDK only keeps portions of the state hierarchy that the agent will need. When you first call `get_intf_mgr`, we note that you are interested in interface state. Then, when you start the `main_loop`, the SDK is able to synchronize all of the necessary state hierarchy from Sysdb and register for future state updates. This process is described in further detail in the [[EOS architecture]] and [[agent lifecycle]] documents.
 
@@ -55,6 +55,32 @@ Managers commonly expose a number of other functions, like `exists()` to check i
 
 ### Handlers
 
+EOS SDK handler classes let agents react to state updates and other events. A handler is a simple class that exposes a number of methods prefixed with `on_` that correlate to different events. Agents that are interested in a particular should inherit from the handler class and override the `on_xxx()` methods in order to receive notifications on that event. As an example, let's consider a simple handler which wants to receive notifications when an interface goes down.
+```cpp
+#include <eos/intf.h>
+#include <eos/sdk.h>
+
+class intf_reactor : public eos::intf_handler {
+ public:
+   intf_reactor(eos::sdk & sdk) : intf_handler(sdk.get_intf_mgr()) {
+      // ... do any initialization needed and register this handler
+      // for all interface notifications.
+      watch_all_intfs(true);
+   }
+   
+   void on_oper_status(eos::intf_id_t intf, eos::oper_status_t status) {
+      if (status != eos::INTF_OPER_UP) {
+         // `intf` is no longer operational!    
+      }
+   }
+};
+```
+
+As this handler illustrates, we first inherit from the `intf_handler` that is provided by [`intf.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/intf.h), and make sure to call its constructor in our initialization list, passing a reference to the parent `intf_mgr`. This handler provides a number of notifiers, including notifications triggered when an interface is created, deleted, administratively disabled, or changes operational status. In this example, we only care about the status of the interface, so we override `on_oper_status`.  This function specifies two parameters: the interface,`intf`, that changed state, and the new status (defined in an enum in [`types/intf.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/types/intf.h).
+
+When the forwarding agent updates `intf`'s state in Sysdb, this value is propogated to the agent, which results in this callback being triggered. Once the agent is finished reacting to the new state, control is returned to the event loop, and we resume waiting for events to occur.
+
+Certain handlers, like the `intf_handler` in the above example, require you to explicitly register for notifications using the `watch_xxx()` methods defined within the handler. Other handlers, like the `agent_handler`, automatically register for known events. This split occurs for handlers that can watch for events at various granularities—either watch individual entries, or watch an entire collection of entries. Comments for each handler elucidate their proper usage.
 
 ### Value types
 
@@ -62,4 +88,3 @@ Managers commonly expose a number of other functions, like `exists()` to check i
 ## Common SDK Idioms and paradigms
 ### Error handling
 ### Resync
-
