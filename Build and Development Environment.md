@@ -48,7 +48,7 @@ After creating the library, you can build your agent:
 bash# g++ -std=gnu++0x -o MyAgent MyAgent.cpp -leos
 ```
 
-The `-std=gnu++0x` indicates that this should be built using the C++11 standard, and `-leos` lets the compiler know that we are linking against the `libeos.so` library we built in the previous steps. You may pass additional compilation flags to g++, e.g. `-Os`, `-g`, `-Wall`, etc. To see the list of flags the stubs library is built with, you can view the `CFLAGS` variable that `build.sh` uses for compilation:
+The `-std=gnu++0x` indicates that this should be built using the C++11 standard, and `-leos` lets the compiler know that we are linking against the `libeos.so` library we built in the previous steps. You may pass additional compilation flags to g++ in order to binaries with higher levels of optimization, debuggability, compiler warnings, etc. To see the recommended list of parameters the stubs library is built with, you can view the `CFLAGS` variable that `build.sh` uses for compilation:
 
 ```sh
 CFLAGS='-Os -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector --param=ssp-buffer-size=4 -Wno-unused -Wno-uninitialized -fasynchronous-unwind-tables'
