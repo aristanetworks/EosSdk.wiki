@@ -47,10 +47,16 @@ After creating the library, you can build your agent:
 ```
 bash# g++ -std=gnu++0x -o MyAgent MyAgent.cpp -leos
 ```
-You may pass additional compilation flags to g++.
+
+The `-std=gnu++0x` indicates that this should be built using the C++11 standard, and `-leos` lets the compiler know that we are linking against the `libeos.so` library we built in the previous steps. You may pass additional compilation flags to g++, e.g. `-Os`, `-g`, `-Wall`, etc. To see the list of flags the stubs library is built with, you can view the `CFLAGS` variable that `build.sh` uses for compilation:
+
+```sh
+CFLAGS='-Os -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector --param=ssp-buffer-size=4 -Wno-unused -Wno-uninitialized -fasynchronous-unwind-tables'
+CFLAGS_32B='-m32 -march=i686 -mtune=atom'
+```
 
 At this point, you have a working C++ binary and a real EOS agent! This binary can be unit tested and even run locally. Currently the stubs only have minimal functionality, though, so agents run locally will not do much. When used in conjunction with a library that lets you externally trigger events, like [GoogleMock](https://code.google.com/p/googlemock/), you can write tests that invoke any handlers you've overridden. Once you copy to this executable to a switch with the [extension installed](https://github.com/aristanetworks/EosSdk/wiki/Downloading-and-Installing-the-SDK), you can run the agent and it will link against the functional SDK implementation.
 
 #### Linking against other libraries
 You may wish to use third party libraries when writing your agent so you can externally developed code and open source projects. You can accomplish this in two ways. The first is to statically link
-against the library. This is fairly straightforward: when compiling your program, set the appropriate flags to link against the library statically, which will cause the third party libraries logic to be included in the resulting binary. The second approach is dynamic linking. This requires that the external library is also available on the switch, and thus should be packaged as an extension and installed before attempting to run the agent.
+against the library. This is fairly straightforward: when compiling your program, set the appropriate flags to link against the library statically, which will cause the third party libraries logic to be included in the resulting binary. The second approach is dynamic linking. This requires that the external library is also available on the switch, and thus should be packaged as an extension and installed before attempting to run the agent. The only caveat is that linked libraries, just like your own agent, must be built for a 32 bit environment.
