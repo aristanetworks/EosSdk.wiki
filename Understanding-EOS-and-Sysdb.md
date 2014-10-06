@@ -39,4 +39,4 @@ This state update notification mechanism is at the heart of all the software we 
 
 Storing all the state in Sysdb also brings in another significant advantage: when an agent crashes or otherwise restarts, most of its state is preserved, by virtue of being in Sysdb. When the agent starts up again, it will reconnect to Sysdb, and retrieve its state however it was left in Sysdb before restarting. Additionally this restart is completely invisible to any other agent, since no two agents communicate directly. This means that agent crashes are significantly less severe, and that the software encoding the agent's logic can be seamlessly updated with no downtime.
 
-_Now that you have a better understanding of EOS's architecture, go ahead and read about [[an EOS SDK agent's lifecycle|Using-the-SDK]]_
+_Now that you have a better understanding of EOS's architecture, go ahead and read about [[an EOS SDK agent's lifecycle|Lifecycle-of-an-SDK-agent]]_
