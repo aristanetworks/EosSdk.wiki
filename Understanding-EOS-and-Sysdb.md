@@ -10,7 +10,7 @@ Having one part of the system (e.g. the ASIC Driver) explicitly call another par
 
 However, this quickly leads to unmaintainable spaghetti code, inconsistent APIs between the various agents, and complex dependencies regarding which agent should call which other agent under what circumstances.  Writing software this way is not only tedious and error prone, it also just doesn’t scale as the number of agents keeps increasing.
 
-This sort of software also is much worse at fault containment. Processes that are slow or buggy cause hangs and crashes in entirely unrelated agents. For example, if the Routing agent is busy processing updates from BGP, static route updates from the CLI may be stuck in a queue waiting to be handled. If one of the processes crash, that user's configuration is lost. Attempts to fix this with more intricate message passing only intertwines the two distinct processes even further and leads to a less reliable OS; meaning a crash in process A will cause a crash in process B, and a delay in process X will cause a hang in process Y. Because switches maintain very complex state machines, the web of inter-process dependencies is dense and intertwined, and these cascading failures can completely disrupt operation of the device.
+This sort of software also is much worse at fault containment. Processes that are slow or buggy cause hangs and crashes in entirely unrelated agents. For example, if the Routing agent is busy processing updates from BGP, static route updates from the CLI may be stuck in a queue waiting to be handled. If one of the processes crash, that user's configuration is lost. Attempts to fix this with more intricate message passing only intertwines the two distinct processes even further and leads to a less reliable OS; meaning a crash in process A will cause a crash in process B, and a delay in process X will cause a hang in process Y. Because switches maintain very complex state machines, the web of process dependencies is dense and intertwined, and these cascading failures can completely disrupt operation of the device.
 
 ![](http://f.cl.ly/items/1d0P3p291D1O1E2R0a1n/Complex.png)
 
@@ -25,13 +25,13 @@ The goal of Sysdb is to synchronize state across the different agents, so that t
 
 1. The ASIC driver notices that, say, `Ethernet1`'s transceiver has been removed.
 2. It then updates its local state hierarchy, setting `interface/status/Ethernet1/oper_status` to `not connected`
-3. The underlying agent infrastructure enqueues a state update message on it's connection to Sysdb.
-4. Sysdb reads the state update off of its end of the connection and updates its state hierarchy appropriately. At this point, both Sysdb and the ASIC driver know that `Ethernet1` is not connected
+3. The underlying agent infrastructure enqueues a state update message on its connection to Sysdb.
+4. Sysdb reads the state update off of its end of the connection and updates its state hierarchy appropriately. At this point, both Sysdb and the ASIC driver know that `Ethernet1` is `not connected`
 5. Sysdb sends this state update to every other agent who has registered interest in that state update.
 6. The LED agent, which registered interest in interface state at start-up, reads the update off of its connection to Sysdb and updates its copy of the interface state hierarchy.
-7. This triggers a callback so the agent can switch off the little light, indicating that signal on `Ethernet1` was lost.
+7. This triggers a callback so the LED agent can switch off the little light, indicating that signal on `Ethernet1` was lost.
 
-State update notifications are thus propagated across the system in an eventually consistent fashion, meaning that when one agent updates its own data, the rest of the system will get the memo “eventually” (within a certain bound of time) and ultimately everybody should converge and be on the same page. However, all of these updates happen extremely quickly, so the LED agent is notified of the new state in fractions of a moment after the ASIC driver notices that the transceiver was removed. However, this process also allows the system to operate at scale. If any of the agents get wedged, crash, or just operate inefficiently, no other components are affected.
+State update notifications are thus propagated across the system in an eventually consistent fashion, meaning that when one agent updates its own data, the rest of the system will get the memo “eventually” (within a certain bound of time) and ultimately everybody should converge and be on the same page. However, all of these updates happen extremely quickly, so the LED agent is notified of the new state in fractions of a moment after the ASIC driver notices that the transceiver was removed. However, this process also allows the system to operate at scale. If any of the agents get wedged, crash, or just operate inefficiently, no other components are affected. Instead, the agent is quietly restarted (thanks to `ProcMgr`, a simple daemon on EOS which monitors agents' health), and resumes normal operation without any other agent noticing.
 
 ![](http://f.cl.ly/items/2A2f0C272X1Z3H161D0a/EOS%20(4).png)
 
