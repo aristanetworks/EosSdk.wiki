@@ -83,7 +83,29 @@ When the forwarding agent updates `intf`'s state in Sysdb, this value is propoga
 Certain handlers, like the `intf_handler` in the above example, require you to explicitly register for notifications using the `watch_xxx()` methods defined within the handler. Other handlers, like the `agent_handler`, automatically register for known events. This split occurs for handlers that can watch for events at various granularities—either watch individual entries, or watch an entire collection of entries. Comments for each handler elucidate their proper usage.
 
 ### Value types
+Value types are constructs which store a defined set of state; they provide a stable abstraction between the internal representation of the type and the published API `libeos` exposes. In the SDK, values end with the `_t` suffix and are usually defined in the [`eos/types`](https://github.com/aristanetworks/EosSdk/tree/master/eos/types) directory. 
 
+A value type can be very simple and just represent a single piece of data. For example, an [`intf_id_t`](https://github.com/aristanetworks/EosSdk/blob/master/eos/types/intf.h) represents a single interface:
+```cpp
+eos::intf_id_t an_interface("Management1");
+assert(an_interface.intf_type() == eos::INTF_TYPE_MANAGEMENT);
+```
+
+However, value types can can also be complex—containing collections and other value types nested in its attributes. Consider the semantics for creating new route.
+```cpp
+eos::ip_prefix_t prefix("10.2.3.4/32");
+eos::ip_route_key_t rkey(prefix);
+key.preference_is(42);
+eos::ip_route_t my_route(rkey);
+assert(my_route.key().preference() == 42);
+assert(rkey.prefix().af() == eos::AF_IPV4);
+```
+
+As the above example illustrates, to alter an attribute `xxx` on a `value_t`, call the `xxx_is(new_value)` method. To get the value of that attribute, simply call `xxx`. Like managers, operations on collections also expose `xxx_set()` and `xxx_del()` methods to manipulate members of that collection.
+
+However, modifying a value type does *not* result in any changed configuration; no state updates are relayed to Sysdb after we call `key.preference_is(42)`. This object is simply a container for the data. Only when you call a function on a manager, like `ip_route_mgr->ip_route_is(my_route)`, will this state actually be transformed into the internal representation and pushed to Sysdb.
+
+Similarly, values maintain copy-by-value semantics: value `a == b` if `a`'s attributes match `b`'s attributes. For ease-of-use, value types define `operator==` and `operator!=` functions, and many also expose `to_string`, `operator<`, and `hash` functions. Note that these may not be "cheap" for large value types, as comparisons and string/hash computations may require many operations.
 
 ## Common SDK Idioms and paradigms
 ### Error handling
