@@ -1,3 +1,4 @@
+# Arista's EOS SDK
 ![EOS SDK logo](http://i.imgur.com/fNQ07mr.png)
 The EOS Software Development Kit (EOS SDK) lets you program native, high-performance apps that run on your Arista switch. These apps, or "agents," harness the full power of EOS, including event-driven, asynchronous behavior, high availability, and complete access to both Linux and EOS's APIs. 
 
