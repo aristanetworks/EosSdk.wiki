@@ -107,7 +107,7 @@ The first thing to notice is that the hello_world_agent subclasses [`eos::agent_
 In the `hello_world_agent` constructor, we go ahead and initialize various elements:
 * our superclass, which takes an `eos::agent_mgr`...
 * ... which we also store in a class `agent_mgr *` instance variable
-* and finally an [`eos::tracer`](https://github.com/aristanetworks/EosSdk/blob/master/eos/tracer.h) object, which lets our agent output debug trace statements to its log file when tracing is enabled
+* and finally an [`eos::tracer`](https://github.com/aristanetworks/EosSdk/blob/master/eos/tracing.h) object, which lets our agent output debug trace statements to its log file when tracing is enabled
 
 At this point, all of the relevant classes, data structures, and logic are created, so, back in our `main` function, we start the `main_loop`. This function never returns and instead creates the continuously running event loop, managed by the SDK.
 
