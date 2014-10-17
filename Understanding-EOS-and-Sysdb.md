@@ -1,4 +1,4 @@
-## An introduction to EOS's architecture
+# An introduction to EOS's architecture
 EOS is composed of a number of processes, called "agents", each performing one specific role. These processes are just regular Linux processes. Even the "ASIC drivers", which manage the hardware chips that actually process packets, are userland processes. No interesting logic is implemented in the kernel, because tampering with the kernel significantly increases the likelihood of in-kernel bugs, which are generally not very forgiving.
 
 Now all those processes need to work in concert so that, for instance, when a port goes down, the LED for that port on the front panel gets switched off. So the "LED Driver" process needs to know whenever a port goes up or down, which is something managed by the "ASIC Driver" process.
