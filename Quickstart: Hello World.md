@@ -187,3 +187,10 @@ The last piece of functionality is the cleanup mechanism. If this agent is ever 
 In this case we don't have to do much: we just publish a goodbye message and alert the `agent_mgr` that we have completed cleanup. Under the hood, the SDK then exits the event loop and the process exits.
 
 Congratulations on finishing your first walkthrough of an EOS SDK agent!
+
+
+## Next Steps
+At this point you may want to
+ * See some more [examples](https://github.com/aristanetworks/EosSdk/tree/master/examples). We recommend checking out the [`InterfaceMonitor`](https://github.com/aristanetworks/EosSdk/blob/master/examples/InterfaceMonitor.py) example as a simple Python example which reacts to interface events, or [`EchoBot`](https://github.com/aristanetworks/EosSdk/blob/master/examples/EchoBot.cpp), a simple bot which opens a network server and repeats what clients send.
+ * Learn more about [EOS's architecture](https://github.com/aristanetworks/EosSdk/wiki/Understanding-EOS-and-Sysdb) or [Agent Lifecycle](https://github.com/aristanetworks/EosSdk/wiki/Lifecycle-of-an-SDK-agent)
+ * Get a deeper understanding of [EOS SDK design paradigms](https://github.com/aristanetworks/EosSdk/wiki/Using-the-SDK)
