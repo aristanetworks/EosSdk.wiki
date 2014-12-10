@@ -194,3 +194,4 @@ At this point you may want to
  * See some more [examples](https://github.com/aristanetworks/EosSdk/tree/master/examples). We recommend checking out the [`InterfaceMonitor`](https://github.com/aristanetworks/EosSdk/blob/master/examples/InterfaceMonitor.py) example as a simple Python example which reacts to interface events, or [`EchoBot`](https://github.com/aristanetworks/EosSdk/blob/master/examples/EchoBot.cpp), a simple bot which opens a network server and repeats what clients send.
  * Learn more about [EOS's architecture](https://github.com/aristanetworks/EosSdk/wiki/Understanding-EOS-and-Sysdb) or [Agent Lifecycle](https://github.com/aristanetworks/EosSdk/wiki/Lifecycle-of-an-SDK-agent)
  * Get a deeper understanding of [EOS SDK design paradigms](https://github.com/aristanetworks/EosSdk/wiki/Using-the-SDK)
+ * View the [documented APIs](You can explore the API documentation for this release here: http://aristanetworks.github.io/EosSdk/docs/1.5.0/ref/)
