@@ -15,4 +15,4 @@ Programs that use the SDK are extremely powerful and flexible; you can use the f
 
 All of these options are possible because EOS SDK uses the same fundamental building blocks as built-in Arista agents, meaning your custom code inherits all of EOS's reliability and flexibility features for free. Thanks to a modular architecture and unfettered access to the underlying Linux system, SDK agents are compatible across all Arista platforms and integrate seamlessly with custom CLIs, configure replace, hitless supervisor failover, system logging, resource management, and more. 
 
-Agents are written using C++ or Python, and have access to a wide variety of stable APIs, along with full access to the remaining EOS state. To get started with the SDK, you can follow along with the [[Quickstart|Quickstart: Hello World]] guide or read more about the SDK's [[features and capabilities]].
+Agents are written using C++ or Python, and have access to a wide variety of stable APIs, along with full access to the remaining EOS state. To get started with the SDK, you can follow along with the [[Quickstart|Quickstart: Hello World]] guide.
