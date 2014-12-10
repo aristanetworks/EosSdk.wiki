@@ -1,11 +1,14 @@
 # EOS SDK Quick Start: a Hello World Agent
 ## Introduction
-This tutorial will walk you through building, installing, and running your first EOS SDK agent. By the end of this page, you will have created an agent that will say 'Hello' to a name configured via the CLI, and thereby redefining the term "Social Networking." This program, although simple, demonstrates the lifecycle of an agent along with various components of the SDK. We'll first describe how to create the agent executable, then explain how to run your agent, and finally walk you through the guts of the EOS SDK code. If you'd like to explore the code without running the agent on a switch or vEOS instance, you can skip to the [usage](#running-your-agent) or [code explanation](#anatomy-of-the-helloworld-agent) sections.
+This tutorial will walk you through building, installing, and running your first EOS SDK agent. By the end of this document, you will have created an agent that will say 'Hello' to a name configured via the CLI. This program, although simple, demonstrates the lifecycle of an agent along with various components of the SDK. We'll first describe how to create the agent executable, then explain how to run your agent, and finally walk you through the meat of the EOS SDK code. If you'd like to explore the code without running the agent on a switch or vEOS instance, you can skip to the [usage](#running-your-agent) or [code explanation](#anatomy-of-the-helloworld-agent) sections.
 
 The complete code for the agent can be found in the examples directory, at [HelloWorld.cpp](https://github.com/aristanetworks/EosSdk/blob/master/examples/HelloWorld.cpp) for the C++ version of the agent, and [HelloWorld.py](https://github.com/aristanetworks/EosSdk/blob/master/examples/HelloWorld.py) for the Python implementation. Note that you can easily access the raw versions of the example files (for easy `wget` or `scp` access) by clicking the 'Raw' link in the upper right of each file's GitHub page.
 
 ## Getting Started
-First, we'll need an EOS instance where we can run our new agent. That means we'll need either a vEOS virtual machine or a physical switch. We then need to install the EOS SDK RPM, which contains the binary implementation of the SDK. Follow the [[download and installation instructions|Downloading and Installing the SDK]] for information on how to complete both of these steps.
+There are two steps to running your agent on an Arista device. The first is installing the EOS SDK extension on EOS. This extension exists per-release-per-EOS-version, and contains the underlying `libeos.so` library which translates the SDK APIs to underlying EOS state updates. The second step is to build your agent and transfer it to a switch.
+
+### Installing EOS SDK on your switch
+First, we'll need an EOS instance where we can run our new agent. That means we'll need either a vEOS virtual machine or a physical switch. We then need to install the EOS SDK RPM, which contains the binary implementation of the SDK. Follow the [download and installation instructions](Downloading and Installing the SDK) for information on how to complete both of these steps.
 
 ### Building your agent
 If you want to use the Python version of the agent, there is no need to build anything. All you need to do is copy the script to the switch. This means you can `scp` the file to the `switch:/mnt/flash` directly, or you can use the `copy` CLI that EOS provides:
@@ -14,12 +17,13 @@ switch# copy <URI-of-HelloWorld.py> flash:
 ```
 If your switch has internet access, `<URI-of-HelloWorld.py>` can use the direct link served by GitHub: `https://raw.githubusercontent.com/aristanetworks/EosSdk/master/examples/HelloWorld.py`.
 
-For the C++ version of the agent, you'll need a 32-bit Linux environment with the stubs tarball downloaded, unpacked, and built. See the [[instructions on building your agent|Build-and-Development-Environment]] for more information on setting up your build environment. 
-Then, copy the [HelloWorld.cpp](https://raw.githubusercontent.com/aristanetworks/EosSdk/master/examples/HelloWorld.py) file to your build directory and run:
+For the C++ version of the agent, you'll need a 32-bit Linux environment with the stubs tarball downloaded, unpacked, and built. This "stubs tarball" includes the contents of this GitHub repository, and contains the same headers that that the EOS SDK extension on the switch exposes. This allows you to build your code independently of any Arista specific environment, and instead lets you focus on actual agent development. To create this environment, download and unpack the tarball from the [releases](https://github.com/aristanetworks/EosSdk/releases) page and run `./build.sh`. Then, copy the [HelloWorld.cpp](https://raw.githubusercontent.com/aristanetworks/EosSdk/master/examples/HelloWorld.py) file to your build directory and run:
 ```bash
 bash# g++ -std=gnu++0x -o HelloWorldBinary HelloWorld.cpp -leos
 ```
 This will create an executable named `HelloWorldBinary` in your current directory. Copy that file to your switch's `/mnt/flash` directory.
+
+See the [instructions on building your agent](Build-and-Development-Environment) for more information on setting up your build environment.
 
 ## Running your Agent
 Now that we have a switch with the SDK installed along with an agent executable, let's run the agent!
@@ -28,9 +32,11 @@ bash# ssh admin@myAristaSwitch
 switch> enable
 switch# configure
 switch(config)# daemon HelloWorldAgent
-switch(config-daemon-HelloWorldAgent)# exec /mnt/flash/HelloWorld.py (or HelloWorldBinary for the C++ binary)
+switch(config-daemon-HelloWorldAgent)# exec /mnt/flash/HelloWorld.py
 switch(config-daemon-HelloWorldAgent)# no shutdown
 ```
+
+The `daemon` CLI allows you to run your agent in the context of EOS's process manager. This means that if the process ever dies, hangs, or otherwise runs into issues, the process manager will restart your agent to get you back into a working state. After entering the `daemon` configuration mode, we specify the path to the executable. In the above snippet, we assume you've copied `HelloWorld.py` to `/mnt/flash`. Any other path to an executable will work as well. Finally, we issue a `no shutdown` to start the agent. Note that you do not have to use this CLI—you can just as easily [run your agent]() from bash.
 
 You can confirm that the program is running via the `show daemon` command:
 ```bash
@@ -44,9 +50,15 @@ Data           Value
 greeting       Welcome! What is your name?
 ```
 
-Looks like everything is up and running! Let's now tell our friendly agent our name:
+Looks like everything is up and running! Feel free to use Linux's excellent process introspection utilities to confirm the agent is running as well, for example by dropping to `bash` and issuing `ps -ef | grep HelloWorld`.
+
+Let's now tell our friendly agent our name:
 ```bash
 switch(config-daemon-HelloWorldAgent)# option name value Robert Metcalfe
+```
+
+With this command, we changed some state in EOS. This state is propagated to our agent, which received an event notification. Hopefully our agent responded with a salutation; to check, run 
+```
 switch(config-daemon-HelloWorldAgent)# show daemon
 Agent: HelloWorldAgent (running)
 Configuration:
@@ -59,7 +71,9 @@ Data           Value
 -------------- ----------------------
 greeting       Hello Robert Metcalfe!
 ```
-And, *ta-da*, our agent reacted to the `name` option and said "hi". Feel free to change your name via the `option name value <new-name>` command and remove your name via `no option name`, and observe how your newly created social network responds. When we're finished, we can stop our agent using the `shutdown` command:
+And, *ta-da*, our agent reacted to the `name` option and said "hi". And with that, you've just redefined "social networking." 
+
+Feel free to change your name via the `option name value <new-name>` command and remove your name via `no option name`, and observe how your newly created social network responds. When we're finished, we can stop our agent using the `shutdown` command:
 ```bash
 switch(config-daemon-HelloWorldAgent)# shutdown
 switch(config-daemon-HelloWorldAgent)# show daemon
