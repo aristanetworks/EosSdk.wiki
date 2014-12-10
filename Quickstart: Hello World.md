@@ -26,7 +26,7 @@ This will create an executable named `HelloWorldBinary` in your current director
 See the [instructions on building your agent](Build-and-Development-Environment) for more information on setting up your build environment.
 
 ## Running your Agent
-Now that we have a switch with the SDK installed along with an agent executable, let's run the agent!
+Now that we have a switch with the SDK installed along with an agent executable, let's run see what this agent does! Then, in the following section, we'll actually dive into *how* it is done.
 ```bash
 bash# ssh admin@myAristaSwitch
 switch> enable
