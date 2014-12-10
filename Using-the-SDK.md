@@ -55,7 +55,7 @@ Managers commonly expose a number of other functions, like `exists()` to check i
 
 ### Handlers
 
-EOS SDK handler classes let agents react to state updates and other events. A handler is a simple class that exposes a number of methods prefixed with `on_` that correlate to different events. Agents that are interested in a particular should inherit from the handler class and override the `on_xxx()` methods in order to receive notifications on that event. As an example, let's consider a simple handler which wants to receive notifications when an interface goes down.
+EOS SDK handler classes let agents react to state updates and other events. A handler is a simple class that exposes a number of methods prefixed with `on_` that correlate to different events. Agents that are interested in a particular event should inherit from the handler class and override the `on_xxx()` methods in order to receive notifications on that event. As an example, let's consider a simple handler which wants to receive notifications when an interface goes down.
 ```cpp
 #include <eos/intf.h>
 #include <eos/sdk.h>
