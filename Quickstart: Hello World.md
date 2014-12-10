@@ -105,24 +105,21 @@ The set-up for this agent is simple. We first create an instance of the SDK, usi
 ```cpp
 class hello_world_agent : public eos::agent_handler {
  public:
-   eos::agent_mgr * agent_mgr;
    eos::tracer t;
 
    explicit hello_world_agent(eos::sdk & sdk)
          : eos::agent_handler(sdk.get_agent_mgr()),
-           agent_mgr(sdk.get_agent_mgr()),
            t("HelloWorldCppAgent") {
       t.trace0("Agent constructed");
    }
    // ...
 };
 ```
-The first thing to notice is that the hello_world_agent subclasses [`eos::agent_handler`](https://github.com/aristanetworks/EosSdk/blob/master/eos/agent.h#L74). All agents should have at least one class that inherits from `agent_handler`, as this handler provides agent-specific callbacks alerting you of startup, shutdown and configuration events. In many cases, your main class will inherit from several handlers, each providing specific `on_xxx()` callbacks that let you react to other events. As our HelloWorld agent only cares about agent options, we only need to subclass from the `agent_handler`.
+The first thing to notice is that the `hello_world_agent` subclasses [`eos::agent_handler`](https://github.com/aristanetworks/EosSdk/blob/master/eos/agent.h#L74). A `handler` class is an EOS SDK construct which lets your agent react to state changes via overridable functions (the `on_xxx()` methods). There are many different types of handlers, and agents should subclass from each handler that has events they are interested in. One handler, for example, might let you know when interfaces become operational, while another will fire when an access control list (ACL) has been programmed to hardware. All agents, however, should have at least one class that inherits from the `agent_handler`, as this handler provides agent-specific callbacks alerting you of startup, shutdown and configuration events. As our HelloWorld agent only cares about agent options, we only need to subclass from the `agent_handler`.
 
 In the `hello_world_agent` constructor, we go ahead and initialize various elements:
-* our superclass, which takes an `eos::agent_mgr`...
-* ... which we also store in a class `agent_mgr *` instance variable
-* and finally an [`eos::tracer`](https://github.com/aristanetworks/EosSdk/blob/master/eos/tracing.h) object, which lets our agent output debug trace statements to its log file when tracing is enabled
+* our superclass, which takes an `eos::agent_mgr`
+* and an [`eos::tracer`](https://github.com/aristanetworks/EosSdk/blob/master/eos/tracing.h) object, which lets our agent output debug trace statements to its log file when tracing is enabled.
 
 At this point, all of the relevant classes, data structures, and logic are created, so, back in our `main` function, we start the `main_loop`. This function never returns and instead creates the continuously running event loop, managed by the SDK.
 
@@ -130,10 +127,10 @@ Before this point, our program has simply been a C++ class that has no connectio
 ```cpp
    void on_initialized() {
       t.trace0("Initialized");
-      std::string name = agent_mgr->agent_option("name");
+      std::string name = get_agent_mgr()->agent_option("name");
       if(name.empty()) {
          // No name initially set.
-         agent_mgr->status_set("greeting", "Welcome! What is your name?");
+         get_agent_mgr()->status_set("greeting", "Welcome! What is your name?");
       } else {
          // Handle initial state.
          on_agent_option("name", name);
@@ -141,19 +138,21 @@ Before this point, our program has simply been a C++ class that has no connectio
    }
 ```
 
-The first thing we do upon initialization is check if Sysdb already has any relevant state set. For our agent, we just care if somebody has told us their name, so we go and ask the agent_mgr for the value corresponding to the agent_option called "name". If the option is not set, the call to `agent_option` will result in an empty string (as documented in [`agent.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/agent.h)), so we'll just set a welcome message by calling `status_set` (also documented in [`agent.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/agent.h)). Otherwise, there was already a name set, so we jump to the on_agent_option logic, which handles handles the agent name.
+The first thing we do upon initialization is check if Sysdb already has any relevant state set. For our agent, we just care if somebody has told us their name, so we go and ask the agent_mgr for the value corresponding to the agent_option called "name". If the option is not set, the call to `agent_option` will result in an empty string (as documented in [`agent.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/agent.h)), so we'll just set a welcome message by calling `status_set` (also documented in [`agent.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/agent.h)). Otherwise, there was already a name set, so we jump to the `on_agent_option` logic, which handles handles the name.
 
 You may wonder when any initial state could have been created. There are many ways that this could have happened:
 * The user may have set the `name` option before running `no shutdown` from the CLI, thus seeding Sysdb with a name already.
 * The switch may have been rebooted, and the start-up configuration contained the command `option name value <name>` for this daemon, meaning the configuration was set before your agent was ever enabled.
-* A stateful switchover event happened, meaning that control transferred from one supervisor to another on a modular system. To your agent, this just looks like an agent restart where state already was set.
-* Your agent was buggy and crashed, causing ProcMgr to restart it.
+* A stateful switchover event happened, meaning that control transferred from one supervisor to another on a modular system. To your agent, this just looks like an agent restart where state is already set.
+* Your agent has a bug and crashed, causing ProcMgr to restart it.
 * Someone, or some other program, set that state in Sysdb.
 * One of many other causes.
 
 In any case, your agent was started, and needs to make sure it can sanely handle what is already in Sysdb. At this point, there is nothing more to do so we return control to the event loop and wait for another event to occur.
 
-Let's assume the co-inventor of Ethernet now enters his name at the EOS CLI: `option name value Robert Metcalfe`. Under the hood, this command sets a configuration option for agent in Sysdb. Sysdb notices that we registered for notifications on this state, and thus notifies this process of the new state via a connection that the SDK established when starting the `main_loop`. The SDK, in turn, transforms this update into a `std::string` key/value pair and calls `on_agent_option` with the new value. Since we overrode this method as well, our callback runs:
+Let's assume the co-inventor of Ethernet now enters his name at the EOS CLI: `option name value Robert Metcalfe`. Under the hood, this command sets a field in the CLI's state hierarchy. This state then propagates to Sysdb. Sysdb knows that our agent is synchronizing agent related state (because we grabbed a reference to the `agent_mgr`), and in turn forwards this new state to us. When our agent decodes the state update, it notices that is registered for notifications on this state, transforms this update into a `std::string` key/value pair and calls `on_agent_option` with the new value. It may sound crazy that there are three processes to handle a single state update, but lets the system be very resilient to failure when something goes wrong. The vast majority of the time, though, all of this data transfer happens extraordinarily quickly. 
+
+In any case, since we overrode `on_agent_option`, our callback runs:
 ```cpp
    void on_agent_option(std::string const & option_name,
                         std::string const & value) {
@@ -161,26 +160,26 @@ Let's assume the co-inventor of Ethernet now enters his name at the EOS CLI: `op
          if(value.empty()) {
             // User deleted the 'name' option
             t.trace3("Name deleted");
-            agent_mgr->status_set("greeting", "Goodbye!");
+            get_agent_mgr()->status_set("greeting", "Goodbye!");
          } else {
             // Now *this* is what social networking is all
             // about. Somebody set, or changed, the name option. Let's
             // do some salutations!
             t.trace3("Saying hi to %s", value.c_str());
-            agent_mgr->status_set("greeting", "Hello " + value + "!");
+            get_agent_mgr()->status_set("greeting", "Hello " + value + "!");
          }
       }
    }
 ```
-This method is straightforward: if the 'name' option changed, we go ahead and update the greeting appropriately. We then return to the event loop to await further notifications.
+This method is straightforward: if the 'name' option changed, we update the greeting appropriately.  We then return to the event loop to await further notifications. Once the agent is in the event loop, our agent transforms the status update to an underlying data type, sends the state to Sysdb, which then forwards the new `greeting` to the CLI. When the user runs `show daemon`, they'll see the agent's cordial welcome message.
 
 The last piece of functionality is the cleanup mechanism. If this agent is ever `shutdown` from the CLI, we are given the chance to cleanup any status. Note that this cleanup is not guaranteed to run: the underlying agent process could be abruptly terminated by the system for any number of reasons. However, if we are cleanly disabled, the `agent_handler`'s `on_enabled` callback will fire:
 ```cpp
    void on_agent_enabled(bool enabled) {
       if (!enabled) {
          t.trace0("Shutting down");
-         agent_mgr->status_set("greeting", "Adios!");
-         agent_mgr->agent_shutdown_complete_is(true);
+         get_agent_mgr()->status_set("greeting", "Adios!");
+         get_agent_mgr()->agent_shutdown_complete_is(true);
       }
    }
 ```
