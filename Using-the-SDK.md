@@ -95,7 +95,7 @@ However, value types can can also be complex—containing collections and other 
 ```cpp
 eos::ip_prefix_t prefix("10.2.3.4/32");
 eos::ip_route_key_t rkey(prefix);
-key.preference_is(42);
+rkey.preference_is(42);
 eos::ip_route_t my_route(rkey);
 assert(my_route.key().preference() == 42);
 assert(rkey.prefix().af() == eos::AF_IPV4);
