@@ -4,10 +4,9 @@ Unlike traditional switch features, EOS SDK is distributed as an independent RPM
 
 ## Downloading EOS SDK
 There are a few distinct files that provide the SDK and development environment.
-* EosSdk.i686.rpm - this RPM contains the actual SDK implementation. There is a unique RPM for each EOS release and SDK version pair. The various versions of these RPMs can be downloaded from the Arista downloads portal.
-* EosSdk-doc.i686.rpm - this RPM contains PDF and generated doxygen documentation. This does not need to be installed on the switch, but rather unpacked locally to access PDF and HTML versions of the documentation. Available via the downloads portal.
-* vEOS.swi - if you wish to develop against a virtual machine instead of a physical Arista switch, you can download the vEOS image. Instructions on setting up your virtual machine can be found [here](https://eos.arista.com/veos-running-eos-in-a-vm/), or, for use with VirtualBox, [here](https://eos.arista.com/building-a-virtual-lab-with-arista-veos-and-virtualbox/).
-* EosSdk-stubs-<version>.tar.gz - this tarball contains the C++ headers for the SDK, and is independent of the EOS version. With the stubs, you are free to develop your agent in any compatible Linux environment. The contents of the latest version of the stubs tarball can be perused at the [repository homepage](https://github.com/aristanetworks/EosSdk).
+* `EosSdk-<version>-<EOS-release>.i686.rpm` - this RPM contains the actual SDK implementation. There is a unique RPM for each EOS release and SDK version pair. The various versions of these RPMs can be downloaded from the [Arista downloads portal](https://www.arista.com/en/support/software-download). After logging in and accepting the EULA, you can find the RPMs in the `EOS SDK/` folder.
+* `vEOS.swi` - if you wish to develop against a virtual machine instead of a physical Arista switch, you can download the vEOS image. Instructions on setting up your virtual machine can be found [here](https://eos.arista.com/veos-running-eos-in-a-vm/), or, for use with VirtualBox, [here](https://eos.arista.com/building-a-virtual-lab-with-arista-veos-and-virtualbox/). vEOS images are also available for download from the Arista software downloads portal.
+* `EosSdk-stubs-<version>.tar.gz` - this tarball contains the C++ headers for the SDK, and is independent of the EOS version. With the stubs, you are free to develop your agent in any compatible Linux environment. The contents of the latest version of the stubs tarball can be perused at the [repository homepage](https://github.com/aristanetworks/EosSdk).
 
 ## Installation instructions
 First, download the EosSdk.i686.rpm from the Arista downloads portal. Next, copy the RPM to the `extension:` directory on your switch:
