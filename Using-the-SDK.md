@@ -83,7 +83,7 @@ When the forwarding agent updates `intf`'s state in Sysdb, this value is propoga
 Most handlers, like the `intf_handler` in the above example, require you to explicitly register for notifications using the `watch_xxx()` methods defined within the handler. Other handlers, like the `agent_handler`, automatically register for known events. This split occurs for handlers that can watch for events at various granularities—either watch individual entries, or watch an entire collection of entries. Comments for each handler elucidate their proper usage.
 
 ### Value types
-Value types are constructs which store a defined set of state; they provide a stable abstraction between the internal representation of the type and the published API `libeos` exposes. In the SDK, values end with the `_t` suffix and are usually defined in the [`eos/types`](https://github.com/aristanetworks/EosSdk/tree/master/eos/types) directory. 
+Value types are constructs which store a defined set of state; they provide a stable abstraction between the internal representation of the type and the published API that `libeos` exposes. In the SDK, values end with the `_t` suffix and are usually defined in the [`eos/types`](https://github.com/aristanetworks/EosSdk/tree/master/eos/types) directory. 
 
 A value type can be very simple and just represent a single piece of data. For example, an [`intf_id_t`](https://github.com/aristanetworks/EosSdk/blob/master/eos/types/intf.h) represents a single interface:
 ```cpp
