@@ -51,7 +51,7 @@ This invocation updates your agent's local state and immediately returns to your
 
 *A note on naming conventions:* "getter" methods are named directly after the data they are accessing—so `xxx()` implies a method that will return the `xxx` data. Setters are usually suffixed with `_is`, though if the setter is applied to a member of a collection, it is suffixed with `_set`. Thus, `xxx_is("new value")` will set `xxx` to `"new value"`, while `xxx_set("some key", "new value")` will insert `"new value"` in the `xxx` collection, indexed by `"some key"`.
 
-Managers commonly expose a number of other functions, like `exists()` to check if a member exists in a collection, or `xxx_iter()` to get an iterator object that can trace over each member of a collection. Other standard functions are described [[below|#common-sdk-idioms-and-paradigms]].
+Managers commonly expose a number of other functions, like `exists()` to check if a member exists in a collection, or `xxx_iter()` to get an iterator object that can trace over each member of a collection. Other standard functions are described [[below|Using-the-SDK#common-sdk-idioms-and-paradigms]].
 
 ### Handlers
 
