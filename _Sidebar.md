@@ -6,6 +6,7 @@
 * [[EOS's architecture|Understanding-EOS-and-Sysdb]]
 * [[Lifecycle of an agent|Lifecycle-of-an-SDK-agent]]
 * [[SDK components|Using-the-SDK]]
+* [[Modules and Capabilities|Modules-and-Capabilities]]
 
 ## Development
 * [[Installing the SDK|Downloading and Installing the SDK]]
