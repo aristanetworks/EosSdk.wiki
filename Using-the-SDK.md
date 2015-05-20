@@ -36,7 +36,7 @@ if (enabled) {
    printf("Ethernet1 is disabled :(");
 }
 ```
-Note that this method, like all SDK "getter" methods pulls data from the its local copy of the state hierarchy, and never block.
+Note that this method, like all SDK "getter" methods, pulls data from the its local copy of the state hierarchy, and never block.
 
 Managers often provide "setter" methods to change state in Sysdb, too. For example, if you wish to administratively disable an interface, you use `intf_mgr`'s `admin_enabled_is` method:
 ```cpp
@@ -80,7 +80,7 @@ As this handler illustrates, we first inherit from the `intf_handler` that is pr
 
 When the forwarding agent updates `intf`'s state in Sysdb, this value is propogated to the agent, which results in this callback being triggered. Once the agent is finished reacting to the new state, control is returned to the event loop, and we resume waiting for events to occur.
 
-Certain handlers, like the `intf_handler` in the above example, require you to explicitly register for notifications using the `watch_xxx()` methods defined within the handler. Other handlers, like the `agent_handler`, automatically register for known events. This split occurs for handlers that can watch for events at various granularities—either watch individual entries, or watch an entire collection of entries. Comments for each handler elucidate their proper usage.
+Most handlers, like the `intf_handler` in the above example, require you to explicitly register for notifications using the `watch_xxx()` methods defined within the handler. Other handlers, like the `agent_handler`, automatically register for known events. This split occurs for handlers that can watch for events at various granularities—either watch individual entries, or watch an entire collection of entries. Comments for each handler elucidate their proper usage.
 
 ### Value types
 Value types are constructs which store a defined set of state; they provide a stable abstraction between the internal representation of the type and the published API `libeos` exposes. In the SDK, values end with the `_t` suffix and are usually defined in the [`eos/types`](https://github.com/aristanetworks/EosSdk/tree/master/eos/types) directory. 
@@ -109,4 +109,14 @@ Similarly, values maintain copy-by-value semantics: value `a == b` if `a`'s attr
 
 ## Common SDK Idioms and paradigms
 ### Error handling
-### Resync
+If you try and perform an illegal operation, EOS SDK will `panic` and throw an instance of `eos::error`. We try and keep the number of exceptions low, and only `panic` when an agent attempts to install some invalid configuration, or when an agent calls a method that isn't supported on a given release or platform. Specific error classes are documented in `eos/exception.h`
+
+If you'd prefer that EOS SDK does not throw exceptions, you can install your own `panic_handler`. See the documentation for `exception_handler_is` in `eos/panic.h`.
+
+### Getters
+Getters return a default value instead of `panic`ing, when possible. For example, if you'd like to check whether the switch has a learned an ARP entry, you can use the `neighbor_table_mgr->neighbor_entry_status(...)` accessor to look up the entry based on an IP address. If there is a corresponding ARP entry learned, you'll receive a filled-in instance of a `eos::neighbor_entry_t`. If there is no matching entry, instead the function will return an empty `eos::neighbor_entry_t()`.
+
+Getters will `panic` if you call it with invalid parameters. For instance, `eth_lag_intf_mgr::eth_lag_intf_member_iter` will panic if you try and get the LAG members for a non Port-Channel interface. In these cases, your agent is doing something wrong: it just makes no sense to call this method for a `Vlan` interface.
+
+### Setters and Deleters
+Setters (`_is` and `_set` methods) and deleters (`_del` methods) off of manager classes are idempotent: if you call that function twice in a row, the second operation will successfully run and cause no state changes. This behavior is very useful, the alternative of checking existing state before writing new state  is a painfully annoying paradigm.
