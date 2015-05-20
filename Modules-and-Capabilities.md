@@ -62,8 +62,15 @@ Vlan3 | `_VLAN` | X | X | X | | |
 Vxlan8 | `_VXLAN` | X | X | | | |
 Loopback2 | `_LOOPBACK` | X | | X | | |
 
-### Misc
+## Device APIs
 
 Module | Description
 ------ | -----------
+[`agent.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/agent.h) | React to lifecycle occurring for the EOS SDK agent. For example, provides APIs to handle agent initialization, shutdown, and configuration changes. 
+[`fd.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/fd.h) | Handle file descriptors becoming readable or writable. Useful for asynchronous network connections.
+[`timer.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/timer.h) | Lets agents set and react to timers firing.
+[`tracing.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/tracing.h) | Provides functionality to let an agent to output debug statements to `/var/log/agents/`
+[`system.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/system.h) | View and react to attributes of the system changing, including hostname, serial number, and switch model.
+[`version.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/version.h) | Details about the EOS SDK version installed on the switch.
+[`aresolve.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/aresolve.h) | Manage asynchronous DNS resolution.
 [`mlag.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/mlag.h) | Configure whether this switch is in an MLAG
