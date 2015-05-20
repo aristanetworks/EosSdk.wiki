@@ -125,8 +125,10 @@ Setters (`_is` and `_set` methods) and deleters (`_del` methods) off of manager 
 Managers that work on tables or collections of items expose an iterator to let agents traverse the collection. The object an iterator yields is documented in comments, but can also be discovered by examining the first parameter passed to the parent `iter_base` class. For example, the `eos::intf_iter_t` class inherits from `iter_base<intf_id_t, intf_iter_impl>`, which means that the iterator will yield an `eos::intf_id_t` for pass. In C++, iterators can be dereferenced to get the underlying type, as seen in the following example:
 
 ```cpp
-for (eos::intf_iter_t intf_iter = intf_mgr->intf_iter(); intf_iter; intf_iter++) {
-   // Print the name + description of all interfaces exposed by the intf manager.
+eos::intf_iter_t intf_iter = intf_mgr->intf_iter();
+for (; intf_iter; intf_iter++) {
+   // Print the name + description of all interfaces exposed 
+   // by the intf manager.
    std::string name = intf_iter->to_string();
    std::string desc = intf_mgr->description(*intf_iter);
    printf("Interface %s has description %s", name.c_str(), desc.c_str());
@@ -136,8 +138,11 @@ for (eos::intf_iter_t intf_iter = intf_mgr->intf_iter(); intf_iter; intf_iter++)
 And iterators in Python are similarly easy to use:
 ```py
 for intf in intf_mgr.inf_iter():
-   # Print the name + description of all interfaces exposed by the intf manager.
-   print "Interface", intf.to_string(), "has description", intf_mgr.description(intf)
+   # Print the name + description of all interfaces exposed 
+   # by the intf manager.
+   name = intf.to_string()
+   desc = intf_mgr.description(intf)
+   print "Interface", name, "has description", desc
 ```
 
 ### Exists
