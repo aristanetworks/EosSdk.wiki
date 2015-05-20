@@ -4,8 +4,6 @@ EOS SDK has a wide variety of APIs for programming EOS, organized into modules. 
 
 This document provides a high level overview of the capabilities each module provides. 
 
-
-
 ## Network Manipulation
 
 ### Routing
@@ -26,7 +24,7 @@ Module | Description
 Module | Description
 ------ | -----------
 [`mac_table.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/mac_table.h) | Let agents manipulate and react to MAC entries being learned on the switch.
-[`mac_table.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/mac_table.h) | Let agents manipulate and react to ARP entries and IPv6 neighbor discovery entries on the switch.
+[`neighbor_table.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/neighbor_table.h) | Let agents manipulate and react to ARP entries and IPv6 neighbor discovery entries on the switch.
 
 
 ### Traffic filtering and specialized forwarding
