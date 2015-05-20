@@ -34,7 +34,7 @@ Module | Description
 [`acl.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/acl.h) | Configure ACLs to permit or deny traffic based on packet characteristics.
 [`policy_map.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/policy_map.h) | Configure policy maps, which affords both Policy Based Routing (PBR)—specialized routing actions for packets that match a given policy/ACL—as well as Quality of Service (QoS) controls—set DSCP bits based on the packet's characteristics.
 [`class_map.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/class_map.h) | Configure class maps, to be used with Policy Maps.
-[`directflow.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/acl.h) | Manage the DirectFlow feature, which lets agents use fine grained controls to redirect traffic flows matching a specified set of characteristics.
+[`directflow.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/directflow.h) | Manage the DirectFlow feature, which lets agents use fine grained controls to redirect traffic flows matching a specified set of characteristics.
 
 ### Interface Manipulation
 EOS has many different types of interfaces, including physical Ethernet and Management ports, logical Port-Channels (a.k.a LAGs), Vlan and Vxlan interfaces, Loopback interfaces, and more. The SDK provides different modules which expose various facets of each interface. An interface can often be used with multiple modules: for example a Port-Channel has meaningful information exposed by [`intf.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/intf.h), [`eth_intf.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/eth_intf.h), and [`eth_lag_intf.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/eth_lag_intf.h).
@@ -46,7 +46,7 @@ Module | Description
 [`eth_phy_intf.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/eth_phy_intf.h) | Functionality for physical, front panel interfaces, including Ethernet interfaces and Management interfaces. Lets agents react to interface speed changes and, in modular systems, know when linecards are inserted or removed.
 [`eth_lag_intf.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/eth_lag_intf.h) | Methods for managing Port-Channels (a.k.a LAGs). Lets agents add or remove physical interfaces from a LAG and configure LACP parameters.
 [`ip_intf.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/ip_intf.h) | Functionality to modify and react to IPv4 and IPv6 addresses assigned to an interface.
-[`subintf.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/ip_intf.h) | Manipulate "subinterfaces", a logical routed interfaces nested under an Ethernet or LAG routed interface.
+[`subintf.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/subintf.h) | Manipulate "subinterfaces", a logical routed interfaces nested under an Ethernet or LAG routed interface.
 
 Whether an interface can be used with a given module depends on its type:
 
