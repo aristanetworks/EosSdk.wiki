@@ -10,3 +10,6 @@
 ## Development
 * [[Installing the SDK|Downloading and Installing the SDK]]
 * [[Building an agent|Build and Development Environment]]
+
+# [Releases](https://github.com/aristanetworks/EosSdk/releases)
+# [API Documentation](aristanetworks.github.io/EosSdk/docs/1.6.0/ref/)
