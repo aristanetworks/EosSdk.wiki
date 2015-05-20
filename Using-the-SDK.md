@@ -2,7 +2,7 @@
 
 EOS SDK comprises a set of API calls that let you directly interact with EOS. These APIs are split into different C++ header files, where each file abstracts a single switching concept. For example, `acl.h` lets you manage and configure Access Control Lists, while `eth_intf.h` exposes data for logical ethernet interfaces (including both LAGs and front-panel ports).
 
-This document will describe the various components and idioms that the SDK uses across these modules to maintain consistency. The functional purpose of these modules can be explored in the [[capabilities of the SDK]] documentation.
+This document will describe the various components and idioms that the SDK uses across these modules to maintain consistency. The functional purpose of these modules can be explored in the [[capabilities of the SDK|Modules-and-Capabilities]] documentation.
 
 ## SDK Components
 There are three main types of classes that you will encounter in the SDK. They are `mgr`s, which let you get and set state, `handler`s, which let you react to state changing, and `value_t` types, which provide standardized representations of internal data types.
@@ -120,3 +120,25 @@ Getters will `panic` if you call it with invalid parameters. For instance, `eth_
 
 ### Setters and Deleters
 Setters (`_is` and `_set` methods) and deleters (`_del` methods) off of manager classes are idempotent: if you call that function twice in a row, the second operation will successfully run and cause no state changes. This behavior is very useful, the alternative of checking existing state before writing new state  is a painfully annoying paradigm.
+
+### Iterators
+Managers that work on tables or collections of items expose an iterator to let agents traverse the collection. The object an iterator yields is documented in comments, but can also be discovered by examining the first parameter passed to the parent `iter_base` class. For example, the `eos::intf_iter_t` class inherits from `iter_base<intf_id_t, intf_iter_impl>`, which means that the iterator will yield an `eos::intf_id_t` for pass. In C++, iterators can be dereferenced to get the underlying type, as seen in the following example:
+
+```cpp
+for (eos::intf_iter_t intf_iter = intf_mgr->intf_iter(); intf_iter; intf_iter++) {
+   // Print the name + description of all interfaces exposed by the intf manager.
+   std::string name = intf_iter->to_string();
+   std::string desc = intf_mgr->description(*intf_iter);
+   printf("Interface %s has description %s", name.c_str(), desc.c_str());
+}
+```
+
+And iterators in Python are similarly easy to use:
+```py
+for intf in intf_mgr.inf_iter():
+   # Print the name + description of all interfaces exposed by the intf manager.
+   print "Interface", intf.to_string(), "has description", intf_mgr.description(intf)
+```
+
+### Exists
+Managers that expose collections will often have an `exists(key)` method that returns `true` if `key` can be handled by that collection.
