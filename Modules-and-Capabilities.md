@@ -1,9 +1,12 @@
 # EOS SDK Modules and Capabilities
 
 EOS SDK has a wide variety of APIs for programming EOS, organized into modules. The APIs that a given module provides is described by the header file under the [`eos/`](https://github.com/aristanetworks/EosSdk/tree/master/eos) directory. Modules also define any [value types](Using-the-SDK#value-types) in a header file under [`eos/types/`](https://github.com/aristanetworks/EosSdk/tree/master/eos).
-Below is a high level overview of the capabilities each module provides. 
 
-## Traffic Manipulation
+This document provides a high level overview of the capabilities each module provides. 
+
+
+
+## Network Manipulation
 
 ### Routing
 EOS SDK has rich support for letting users manage IP routing and tunneling, via the following modules:
@@ -16,8 +19,26 @@ Module | Description
 [`nexthop_group.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/nexthop_group.h) | Low level control over how traffic matching a given route should be forwarded. Lets agents forward traffic into GRE, IP-over-IP, and MPLS tunnels, and provides the ability to perform unequal cost multipathing (UCMP).
 [`decap_group.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/decap_group.h) | Let agents configure tunnel endpoints so traffic can be decapsulated and forwarded.
 [`vrf.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/vrf.h) | Query and react to the status of VRFs on the system. Provide a utility to let agents open a socket inside of a named VRF.
+[`types/ip.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/types/ip.h) | Utilities for handling IP addresses.
 
-## Interface Manipulation
+### Switching
+
+Module | Description
+------ | -----------
+[`mac_table.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/mac_table.h) | Let agents manipulate and react to MAC entries being learned on the switch.
+[`mac_table.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/mac_table.h) | Let agents manipulate and react to ARP entries and IPv6 neighbor discovery entries on the switch.
+
+
+### Traffic filtering and specialized forwarding
+
+Module | Description
+------ | -----------
+[`acl.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/acl.h) | Configure ACLs to permit or deny traffic based on packet characteristics.
+[`policy_map.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/policy_map.h) | Configure policy maps, which affords both Policy Based Routing (PBR)—specialized routing actions for packets that match a given policy/ACL—as well as Quality of Service (QoS) controls—set DSCP bits based on the packet's characteristics.
+[`class_map.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/class_map.h) | Configure class maps, to be used with Policy Maps.
+[`directflow.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/acl.h) | Manage the DirectFlow feature, which lets agents use fine grained controls to redirect traffic flows matching a specified set of characteristics.
+
+### Interface Manipulation
 EOS has many different types of interfaces, including physical Ethernet and Management ports, logical Port-Channels (a.k.a LAGs), Vlan and Vxlan interfaces, Loopback interfaces, and more. The SDK provides different modules which expose various facets of each interface. An interface can often be used with multiple modules: for example a Port-Channel has meaningful information exposed by [`intf.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/intf.h), [`eth_intf.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/eth_intf.h), and [`eth_lag_intf.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/eth_lag_intf.h).
 
 Module | Description
@@ -41,3 +62,8 @@ Vlan3 | `_VLAN` | X | X | X | | |
 Vxlan8 | `_VXLAN` | X | X | | | |
 Loopback2 | `_LOOPBACK` | X | | X | | |
 
+### Misc
+
+Module | Description
+------ | -----------
+[`mlag.h`](https://github.com/aristanetworks/EosSdk/blob/master/eos/mlag.h) | Configure whether this switch is in an MLAG
