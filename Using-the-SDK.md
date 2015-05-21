@@ -137,7 +137,7 @@ for (; intf_iter; intf_iter++) {
 
 And iterators in Python are similarly easy to use:
 ```py
-for intf in intf_mgr.inf_iter():
+for intf in intf_mgr.intf_iter():
    # Print the name + description of all interfaces exposed 
    # by the intf manager.
    name = intf.to_string()
