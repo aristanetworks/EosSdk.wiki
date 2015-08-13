@@ -42,4 +42,4 @@ static void panic_handler(eos::error const & exception) {
    exception.raise();                                    
 }                                                        
 ```
-And then in your constructor or `on_initialized()` callback, add the line `eos::exception_handler_is(panic_handler);`. You'll now get an interrupt whenever a `panic` is triggered, making debugging your agent via GDB much less painful.
+And then in your constructor or `on_initialized()` callback, add the line `eos::exception_handler_is(panic_handler);`. You'll now get an interrupt whenever a `panic` is triggered, making debugging your agent via GDB extremely simple.
