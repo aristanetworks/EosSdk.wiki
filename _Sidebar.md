@@ -11,6 +11,7 @@
 ## Development
 * [[Installing the SDK|Downloading and Installing the SDK]]
 * [[Building an agent|Build and Development Environment]]
+* [[Debugging tips|Debugging an SDK Agent]]
 
 # Resources
 * [Releases](https://github.com/aristanetworks/EosSdk/releases)
