@@ -18,6 +18,10 @@ You can ignore the AGENT_PROCESS_NAME warning. This variable is used to associat
 
 To run your agent manually with tracing, you can can set the `TRACE` environment variable, like this `bash# TRACE=EosSdk*,MyAgentTracing ./MyAgent`.
 
+## Debugging Python agents
+
+Python agents can be difficult to debug because whenever an exception escapes an `on_*` handler, Arista's event loop eats it up and spews out a difficult to follow backtrace. We recommend subclassing the `eossdk_utils.EosSdkAgent`, which will wrap all of your handlers in debugging code. If you run the agent from a TTY, this code will drop you into an interactive `pdb` (Python debugger) session when an error occurs. Otherwise, the agent will print out an informative backtrace in it's agent log file. You can see an example on how to use this class in the [`InotifyExample`](https://github.com/aristanetworks/EosSdk/blob/master/examples/InotifyExample.py) agent.
+
 ## Using GDB for C++ agents
 Besides enabling tracing, it may be useful to run your agent under GDB. To do this, first compile your agent with debugging symbols. If you're using `g++`, this you can pass the `-g` flag to add symbols during compilation.
 
