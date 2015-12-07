@@ -38,7 +38,7 @@ If you'd like to use Python, you can simply transfer your program to the switch,
 ```bash
 bash# ./build.sh --enable-python
 bash# sudo make install
-bash# python -m "import eossdk; print eossdk.version"
+bash# python -c "import eossdk; print eossdk.version"
 1.3.1
 ```
 
