@@ -14,7 +14,12 @@ First, download the EosSdk.i686.rpm from the Arista downloads portal. Next, copy
 switch# copy <url-or-path-to-the-rpm> extension:
 Copy completed successfully.
 ```
-If your switch does not have connectivity to the server where you originally downloaded the RPM, you can first `scp` the RPM to the switch (say, to `/mnt/flash/`) and then run the copy command with a local path (i.e. `copy flash:EosSdk.i686.rpm extension:`). Note that the account `scp`ing files to the switch must have [access to exec mode](https://github.com/aristanetworks/EosSdk/issues/14).
+If your switch does not have connectivity to the server where you originally downloaded the RPM, you can first `scp` the RPM to the switch (say, to `/mnt/flash/`) and then run the copy command with a local path (i.e. `copy flash:EosSdk.i686.rpm extension:`). Note that the account `scp`ing files to the switch or vEOS instance must have [access to exec mode](https://github.com/aristanetworks/EosSdk/issues/14). For local accounts, this can be accomplished with the following commands:
+
+```
+veos(config)# aaa authorization exec default local 
+veos(config)# username XXX privilege 15 secret XXX
+```
 
 At this point you can install the extension:
 ```sh
