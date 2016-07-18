@@ -1,15 +1,15 @@
 # Installing EOS SDK on your switch
 ## Introduction
-Unlike traditional switch features, EOS SDK is distributed as an independent RPM that is installed on EOS as an extension. This separate release process allows us to rapidly introduce new features to the SDK, without requiring you to reboot your switches or upgrade EOS versions. This page will guide you through installing the RPM to either a physical switch or a vEOS instance.
+Since EOS release 4.17.0, there is no need to install anything on your EOS router in order to run an EOS SDK application. In earlier releases, the embedded part of the EOS SDK was distributed as a standalone RPM to be installed as an extension on EOS. The older approach of a standalone RPM is still needed/useful to achieve quick turnarounds that deliver access to more EOS functionalities or bug fixes between EOS releases, without the disruption of a full EOS upgrade and reboot. Even if you don't need to install anything on the switch, you still need to download the corresponding development environment, and potentially a virtual instance of EOS to facilitate early testing. The following chapters will guide you through those various steps.
 
 ## Downloading EOS SDK
 There are a few distinct files that provide the SDK and development environment.
-* `EosSdk-<version>-<EOS-release>.i686.rpm` - this RPM contains the actual SDK implementation. There is a unique RPM for each EOS release and SDK version pair. The various versions of these RPMs can be downloaded from the [Arista downloads portal](https://www.arista.com/en/support/software-download). After logging in and accepting the EULA, you can find the RPMs in the `EOS SDK/` folder.
-* `vEOS.swi` - if you wish to develop against a virtual machine instead of a physical Arista switch, you can download the vEOS image. Instructions on setting up your virtual machine can be found [here](https://eos.arista.com/veos-running-eos-in-a-vm/), or, for use with VirtualBox, [here](https://eos.arista.com/building-a-virtual-lab-with-arista-veos-and-virtualbox/). vEOS images are also available for download from the Arista software downloads portal.
 * `EosSdk-stubs-<version>.tar.gz` - this tarball contains the C++ headers for the SDK, and is independent of the EOS version. With the stubs, you are free to develop your agent in any compatible Linux environment. The contents of the latest version of the stubs tarball can be perused at the [repository homepage](https://github.com/aristanetworks/EosSdk).
+* `vEOS.swi` - if you wish to develop against a virtual machine instead of a physical Arista switch, you can download the vEOS image. Instructions on setting up your virtual machine can be found [here](https://eos.arista.com/veos-running-eos-in-a-vm/), or, for use with VirtualBox, [here](https://eos.arista.com/building-a-virtual-lab-with-arista-veos-and-virtualbox/). vEOS images are also available for download from the Arista software downloads portal.
+* `EosSdk-<version>-<EOS-release>.i686.rpm` - this RPM contains the actual SDK implementation, and is already bundled into EOS since release 4.17.0. You will only need to download and install it in case you need a bugfix or field-trial code. There is a unique RPM for each EOS release and SDK version pair. The various versions of these RPMs can be downloaded from the [Arista downloads portal](https://www.arista.com/en/support/software-download). After logging in and accepting the EULA, you can find the RPMs in the `EOS SDK/` folder.
 
-## Installation instructions
-First, download the EosSdk.i686.rpm from the Arista downloads portal. Next, copy the RPM to the `extension:` directory on your switch:
+## Switch Installation instructions
+On releases prior to 4.17.0, or to install a special enhancement to the EOS SDK delivered between regular EOS releases: first, download the EosSdk.i686.rpm from the Arista downloads portal. Next, copy the RPM to the `extension:` directory on your switch:
 ```sh
 switch# copy <url-or-path-to-the-rpm> extension:
 Copy completed successfully.
@@ -23,9 +23,12 @@ veos(config)# username XXX privilege 15 secret XXX
 
 At this point you can install the extension:
 ```sh
-switch# extension EosSdk.i686.rpm
+switch# extension EosSdk.i686.rpm force
 ```
-... and voila, you can now use the SDK! Go ahead, try checking out the SDK version via the Python bindings:
+... and voila, you can now use the SDK! 
+Note that the "force" option is required if an older version of the RPM is already installed, as is the case by default since EOS release 4.17.0.
+
+Go ahead, try checking out the SDK version via the Python bindings:
 ```sh
 switch# bash python
 Welcome to the Python shell.  Press Ctrl-D to exit.
