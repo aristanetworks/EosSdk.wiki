@@ -1,6 +1,6 @@
 # Installing EOS SDK on your switch
 ## Introduction
-Since EOS release 4.17.0, there is no need to install anything on your EOS router in order to run an EOS SDK application. In earlier releases, the embedded part of the EOS SDK was distributed as a standalone RPM to be installed as an extension on EOS. The older approach of a standalone RPM is still needed/useful to achieve quick turnarounds that deliver access to more EOS functionalities or bug fixes between EOS releases, without the disruption of a full EOS upgrade and reboot. Even if you don't need to install anything on the switch, you still need to download the corresponding development environment, and potentially a virtual instance of EOS to facilitate early testing. The following chapters will guide you through those various steps.
+Since EOS release 4.17.0F, there is no need to install anything on your EOS device in order to run an EOS SDK application. In earlier releases, the embedded part of the EOS SDK was distributed as a standalone RPM to be installed as an extension on EOS. The older approach of a standalone RPM is still needed/useful to achieve quick turnarounds that deliver access to more EOS functionalities or bug fixes between EOS releases, without the disruption of a full EOS upgrade and reboot. Even if you don't need to install anything on the switch, you still need to download the corresponding development environment, and potentially a virtual instance of EOS to facilitate early testing. The following chapters will guide you through those various steps.
 
 ## Downloading EOS SDK
 There are a few distinct files that provide the SDK and development environment.
@@ -26,7 +26,7 @@ At this point you can install the extension:
 switch# extension EosSdk.i686.rpm force
 ```
 ... and voila, you can now use the SDK! 
-Note that the "force" option is required if an older version of the RPM is already installed, as is the case by default since EOS release 4.17.0.
+Note that the "force" option is required if an older version of the RPM is already installed, as is the case by default since EOS release 4.17.0F.
 
 Go ahead, try checking out the SDK version via the Python bindings:
 ```sh
