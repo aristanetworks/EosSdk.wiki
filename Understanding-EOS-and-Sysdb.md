@@ -3,7 +3,12 @@ EOS is composed of a number of processes, called "agents," each performing one s
 
 Now all those processes need to work in concert so that, for instance, when a port goes down, the LED for that port on the front panel gets switched off. So the "LED Agent" process needs to know whenever a port goes up or down, which is something managed by the "ASIC Driver" process.
 
-#### But first, the wrong way to solve inter-process communication
+## A Video Introduction
+
+[![EOS's architecture](https://img.youtube.com/vi/Hfwr6sY27hA/0.jpg)](https://www.youtube.com/watch?v=Hfwr6sY27hA)
+
+## A Written Description
+#### First, the wrong way to solve inter-process communication
 Having one part of the system (e.g. the ASIC Driver) explicitly call another part of the system (e.g. the LED Driver) to alert it that something changed is one solution to the problem:
 
 ![](http://f.cl.ly/items/1v0v3i3h0g3v2I3o461g/SimpleInterprocess.png)
