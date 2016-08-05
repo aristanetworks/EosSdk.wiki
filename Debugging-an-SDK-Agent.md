@@ -4,7 +4,7 @@ There are many different ways to debug your agent while it is running on the swi
 
 ## Manually running your agent
 
-You do not have to use the `daemon Agent` CLI commands to start your agent. Instead you can drop into bash and manually run your agent:
+You do not have to use the `daemon Agent` CLI commands to start your agent. Instead you can drop into bash and manually run your agent, assuming you use an EOS release pre 4.17.0F (see chapter on "Mount Profiles" for details):
 ```sh
 switch> enable
 switch# bash
