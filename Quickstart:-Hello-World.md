@@ -48,7 +48,7 @@ The first line of the profile identifies the agent the profile is for; the filen
 
 There is a brute-force/template profile (mounts everything) which can be used as a guide at `/usr/lib/SysdbMountProfiles/EosSdkAll`. Its first line needs to be adapted according to your agent's binary name: replace the "EosSdk" part of the first line with the basename of your binary. Then optionally remove the lines that are not needed by your agent (for performance reasons).
 
-Here is a copy/paste way to produce your test profile on the bash prompt of the EOS switch, but first change the first line to match your agent's executable (see "HelloWorld" below):
+Here is a copy/paste way to produce your test profile from the bash prompt of the EOS switch, but first change the first line to match your agent's executable (see "HelloWorld" below):
 ```
 bin=/mnt/flash/HelloWorld # <<<=== adapt this line if needed
 name=$(basename $bin)
