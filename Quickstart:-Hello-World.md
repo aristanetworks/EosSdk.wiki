@@ -36,8 +36,33 @@ switch(config-daemon-HelloWorldAgent)# exec /mnt/flash/HelloWorld.py
 switch(config-daemon-HelloWorldAgent)# no shutdown
 ```
 
-The `daemon` CLI allows you to run your agent in the context of EOS's process manager. This means that if the process ever dies, hangs, or otherwise runs into issues, the process manager will restart your agent to get you back into a working state. After entering the `daemon` configuration mode, we specify the path to the executable. In the above snippet, we assume you've copied `HelloWorld.py` to `/mnt/flash`. Any other path to an executable will work as well. Finally, we issue a `no shutdown` to start the agent. Note that you do not have to use this CLI—you can just as easily [run your agent]() from bash.
+The `daemon` CLI allows you to run your agent in the context of EOS's process manager. This means that if the process ever dies, hangs, or otherwise runs into issues, the process manager will restart your agent to get you back into a working state. After entering the `daemon` configuration mode, we specify the path to the executable. In the above snippet, we assume you've copied `HelloWorld.py` to `/mnt/flash`. Any other path to an executable will work as well. Finally, we issue a `no shutdown` to start the agent.
 
+When an agent starts up, it must synchronize with Sysdb to receive all state the agent cares about. Since release 4.16.x a "mount profile" needs to be installed into `/usr/lib/SysdbMountProfiles` for that purpose. Without such profile you would see this in the agent's logfile:
+```
+[admin@myEosSwitch ~]$ cat /var/log/agents/HelloWorld-*
+waiting for connection to Sysdb ..........................................
+```
+### Intermezzo: Creating a Mount Profile
+The first line of the profile identifies the agent the profile is for; the filename itself is irrelevant (just needs to be unique, best to use the name of the agent though). After that first line there is a line for each "manager" that your agent uses. What a "manager" is will become evident once you see the code...
+
+There is a brute-force/template profile (mounts everything) which can be used as a guide at `/usr/lib/SysdbMountProfiles/EosSdkAll`. Its first line needs to be adapted according to your agent's binary name: replace the "EosSdk" part of the first line with the basename of your binary. Then optionally remove the lines that are not needed by your agent (for performance reasons).
+
+Here is a copy/paste way to produce your test profile on the bash prompt of the EOS switch, but first change the first line to match your agent's executable (see "HelloWorld" below):
+```
+bin=/mnt/flash/HelloWorld # <<<=== adapt this line if needed
+name=$(basename $bin)
+dest=/usr/lib/SysdbMountProfiles/$name
+source="/usr/lib/SysdbMountProfiles/EosSdkAll"
+cat $source | sed "1s/agentName[ ]*:.*/agentName:${name}-%sliceId/" > /tmp/tmp_$name
+delta=$(cmp /tmp/tmp_$name $source)
+if [ "$?" = "0" ]; then
+  echo "Error: something is wrong"
+else
+  sudo mv /tmp/tmp_$name $dest
+fi
+```
+### End of intermezzo (demo continues)
 You can confirm that the program is running via the `show daemon` command:
 ```bash
 switch(config-daemon-HelloWorldAgent)# show daemon
@@ -88,6 +113,23 @@ Data           Value
 -------------- ------
 greeting       Adios!
 ```
+## Persist your Agent
+After a reboot you will need to re-install the mount profile to /usr/lib/SysdbMountProfiles. This can be done via an "on-boot" script, or by packaging that profile into an RPM and configure EOS to boot with it (that's the best route if your application is already installed via an RPM: just add the profile to it).
+
+The on-boot script route looks like this:
+```
+switch(config)# event-handler HelloWorld-install
+switch(config-handler)# trigger on-boot
+switch(config-handler)# action bash /mnt/flash/HelloWorld-install.sh
+switch(config-handler)# bash cat /mnt/flash/HelloWorld-install.sh
+```
+The RPM route looks like this (after scp-ing the RPM to /tmp on the switch):
+```
+switch(config)# copy file:/tmp/HelloWorld.i686.rpm extension:
+switch(config)# extension HelloWorld.i686.rpm
+switch(config)# copy installed-extensions boot-extensions
+```
+The first line puts the extension (RPM) where the second command expects it. The second line installs the RPM. The third one makes sure it will get re-installed after a reboot.
 
 ## Anatomy of the HelloWorld agent
 In this section, we will explore the code behind the HelloWorld C++ agent. The same explanations hold for the Python variant.
