@@ -65,12 +65,13 @@ against the library. This is fairly straightforward: when compiling your program
 If you want to statically link with a different version of a standard library that libeos.so also links against, then depending on the case, this might cause binary incompatibility issues, as can be the case with libstdc++ that defines the std::map etc. data structures, since some EosSdk APIs use those data structures, which are thus passed between your code and our code, and therefore should have been compiled against the same header files to ensure binary compatibility. Since libstdc++ is normally tied to the gcc version, and libstdc++ is not as backwards compatible / versioned as libc is, this essentially means that if you use such EosSdk APIs, you better use the same gcc version as EOS did to build itself.
 
 ## Cross-Compiler
-To facilitate the building requirements, we have a cross-compiler for Ubuntu, distributed as a Debian package, that you can install on your system in case you do not have the same version of gcc and libraries than those used in the EOS ecosystem. Because libstdc++ is tied to the gcc version, and we upgraded our gcc during EOS release 4.17.0F, we have 2 cross-compiler packages.
+To facilitate the building requirements, we have a cross-compiler for Ubuntu, distributed as a Debian package, that you can install on your system in case you do not have the same version of gcc and libraries than those used in the EOS ecosystem. Because libstdc++ is tied to the gcc version, and libstdc++ versions are not always binary compatible (unlike libc), we need a different cross-compiler each time we upgrade gcc. We upgraded gcc during EOS release 4.17.0F and again during EOS release 4.19.0F, so we have 3 cross-compiler packages.
 
 Cross-Compiler Package | Use With EOS Target | installs to
 ----- | ---- | ----
 arista-fc14.deb | < 4.17 | /opt/arista/fc14/
-arista-fc14-gcc-4-9.deb | >= 4.17 | /opt/arista/fc14-gcc4.9/
+arista-fc18-gcc4-9-2.deb | >= 4.17 | /opt/arista/fc18-gcc4.9.2/
+arista-fc18-gcc5-4-0.deb | >= 4.19 | /opt/arista/fc18-gcc5.4.0/
 
 The cross-compiler itself is a 32bit executable, which your 64bit system can run as long as the corresponding libraries have been installed:
 
@@ -78,7 +79,7 @@ The cross-compiler itself is a 32bit executable, which your 64bit system can run
 sudo apt-get install -y libc6-i386
 ```
 
-That cross-compiler comes with all the standard libraries as they are installed on the EOS switch (and links against those, not the ones natively installed on Ubuntu). However, that cross-compiler environment does not have the exact same SSL library as the switches, nor the corresponding SSL related development header files (we do keep SSL current in terms of security vulnerabilities, so it changes quite often). We might include SSL in future cross-compiler releases though.
+That cross-compiler comes with all the standard libraries as they are installed on the EOS switch (and links against those, not the ones natively installed on Ubuntu). However, the fc14 versions of the cross-compiler environment do not have the exact same SSL library as the switches, nor the corresponding SSL related development header files (we do keep SSL current in terms of security vulnerabilities, so it changes quite often).
 
 The debian package is installed like this:
 ```
@@ -130,5 +131,7 @@ Note that if you constantly switch between different EosSdk versions and share a
 Currently only available via ftp (old files get sweeped, so might disappear):
 ```
 ftp://ftp.arista.com/data/ar/crossgcc/arista-fc14.deb
-ftp://ftp.arista.com/data/ar/crossgcc/arista-fc14-gcc4-9.deb
+ftp://ftp.arista.com/data/ar/crossgcc/arista-fc18-gcc4-9-2.deb
+ftp://ftp.arista.com/data/ar/crossgcc/arista-fc18-gcc5-4-0.deb
+
 ```
