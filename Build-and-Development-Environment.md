@@ -69,9 +69,9 @@ To facilitate the building requirements, we have a cross-compiler for Ubuntu, di
 
 Cross-Compiler Package | Use With EOS Target | installs to
 ----- | ---- | ----
-arista-fc14.deb | < 4.17 | /opt/arista/fc14/
-arista-fc18-gcc4-9-2.deb | >= 4.17 | /opt/arista/fc18-gcc4.9.2/
-arista-fc18-gcc5-4-0.deb | >= 4.20 | /opt/arista/fc18-gcc5.4.0/
+arista-fc14.deb | < 4.17.0 | /opt/arista/fc14/
+arista-fc18-gcc4-9-2.deb | >= 4.17.0 | /opt/arista/fc18-gcc4.9.2/
+arista-fc18-gcc5-4-0.deb | >= 4.20.0 | /opt/arista/fc18-gcc5.4.0/
 
 The cross-compiler itself is a 32bit executable, which your 64bit system can run as long as the corresponding libraries have been installed:
 
