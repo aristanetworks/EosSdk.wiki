@@ -4,7 +4,7 @@ There are many different ways to debug your agent while it is running on the swi
 
 ## Manually running your agent
 
-You do not have to use the `daemon Agent` CLI commands to start your agent. Instead you can drop into bash and manually run your agent, assuming you use an EOS release pre 4.17.0F (see chapter on "Mount Profiles" for details):
+You do not have to use the `daemon Agent` CLI commands to start your agent. Instead you can drop into bash and manually run your agent, assuming you use an EOS release pre 4.17.0F (after that it was disabled for legal reasons, see also [Create a Mount-Profile](https://github.com/aristanetworks/EosSdk/wiki/Quickstart%3A-Hello-World#intermezzo-creating-a-mount-profile) for details of what happens at the 4.17.0F juncture):
 ```sh
 switch> enable
 switch# bash
@@ -47,3 +47,10 @@ static void panic_handler(eos::error const & exception) {
 }                                                        
 ```
 And then in your constructor or `on_initialized()` callback, add the line `eos::exception_handler_is(panic_handler);`. You'll now get an interrupt whenever a `panic` is triggered, making debugging your agent via GDB extremely simple.
+
+## If you cannot run it manually 
+
+This is unfortunately the new world... but you can still attach gdb to your agent after starting it through the `daemon` cli command. If you need to debug right at initialization time, then just add `volatile int stop = 1; while(stop);` right in your 'main', then attach gdb and  `set variable stop = 0` and continue with your debugging task. 
+Or even simpler and more work-conserving: just add this `kill(getpid(),19);` into your code, then attach gdb.
+
+Note that if an agent misses to have a heartbeat, it will get restarted by ProcMgr. To prevent this from happening while the agent is halted in gdb, run this: `bash sudo service ProcMgr stoppm`. When done, run `bash sudo service ProcMgr start` (so that crashing agents do get restarted, although now with a delay because the new ProcMgr is no longer their parent).
