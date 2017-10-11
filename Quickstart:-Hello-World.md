@@ -50,7 +50,8 @@ There is a brute-force/template profile (mounts everything) which can be used as
 
 Here is a copy/paste way to produce your test profile from the bash prompt of the EOS switch, but first change the first line to match your agent's executable (see "HelloWorld" below):
 ```
-bin=/mnt/flash/HelloWorld # <<<=== adapt this line if needed
+bin=/mnt/flash/HelloWorld # <<<=== adapt this line to actual binary
+[ ${bin%.*} == $bin ] || echo "Error: remove dots from binary name"
 name=$(basename $bin)
 dest=/usr/lib/SysdbMountProfiles/$name
 source="/usr/lib/SysdbMountProfiles/EosSdkAll"
