@@ -132,6 +132,21 @@ switch(config)# copy installed-extensions boot-extensions
 ```
 The first line puts the extension (RPM) where the second command expects it. The second line installs the RPM. The third one makes sure it will get re-installed after a reboot.
 
+The "on-boot script" option is glitchy though: it could happen that the agent is started before the event-handler runs, in which case the agent will hang for 10 minutes before restarting and finally working. If this and the RPM route is unpalatable, have your profile be installed via a script called `/mnt/flash/rc.eos` (this script will run after the EOS.swi is extracted and before any agents run). Note that this configuration through rc.eos will not be visible in "show run" output. Here is an example rc.eos script:
+```
+[admin@vEOS1 ~]$ cat /mnt/flash/rc.eos  
+#!/bin/bash
+cp /mnt/flash/myApp.mp /usr/lib/SysdbMountProfiles/myApp
+[admin@vEOS1 ~]$ cat /mnt/flash/startup-config | section daemon  
+daemon myApp
+   exec /mnt/flash/myApp 
+   no shutdown
+[admin@vEOS1 ~]$ cat /mnt/flash/myApp.mp
+agentName:myApp-%sliceId
+Include: EosSdk_agent.include
+[admin@vEOS1 ~]$ 
+```
+
 ## Anatomy of the HelloWorld agent
 In this section, we will explore the code behind the HelloWorld C++ agent. The same explanations hold for the Python variant.
 
