@@ -128,10 +128,11 @@ sudo make install
 Note that if you constantly switch between different EosSdk versions and share a build server, then you might want to install the headers/library elsewhere and provide a -I directive to the compiler and a -L to the linker, depending on the target version. Alternatively, you could run build.sh as part of your build system which picks the correct EosSdk-stubs-xxx.tar.gz (that is, never install them, like we did with the HelloWorld example above).
 
 ### Download the Cross Compiler
-Currently only available via ftp (old files get sweeped, so might disappear):
+Sometimes available via ftp, for easier pickup of pre-releases (old files get sweeped, so might disappear):
 ```
 ftp://ftp.arista.com/data/ar/crossgcc/arista-fc14.deb
 ftp://ftp.arista.com/data/ar/crossgcc/arista-fc18-gcc4-9-2.deb
 ftp://ftp.arista.com/data/ar/crossgcc/arista-fc18-gcc5-4-0.deb
 
 ```
+But the official place to get the cross-compiler is https://www.arista.com/en/support/software-download, so having an account and signing an EULA is de rigueur. Click open the "EOS SDK" folder, then the "Cross-Compiler" folder.
