@@ -6,7 +6,7 @@ EOS SDK lets you develop agents on any 32-bit Linux environments, making it easy
 This [GitHub repository](https://github.com/aristanetworks/EosSdk/) contains the entirety of the [headers](https://github.com/aristanetworks/EosSdk/tree/master/eos), stub implementation and examples. To develop against a specific version of the SDK, you can view and download a tarball from the [releases page](https://github.com/aristanetworks/EosSdk/releases). We welcome improvements to stubs functionality, along enhancements to header comments and examples via [pull requests](https://github.com/aristanetworks/EosSdk/pulls). You can submit bug reports and suggestions through GitHub's [issue tracker](https://github.com/aristanetworks/EosSdk/issues).
 
 ## Set up
-In order to compile C++ programs, you will need a 32-bit Linux system that has the following software installed:
+In order to compile C++ programs, you will need a 32-bit Linux system that has the following software installed (those were the original versions, since updated, see further down under "Cross-Compiler" for details):
 
 Component | Minimum Version
 ----- | ----
@@ -72,12 +72,15 @@ Cross-Compiler Package | Use With EOS Target | installs to
 arista-fc14.deb | < 4.17.0F | /opt/arista/fc14/
 arista-fc18-gcc4-9-2.deb | >= 4.17.0F | /opt/arista/fc18-gcc4.9.2/
 arista-fc18-gcc5-4-0.deb | >= 4.20.0F | /opt/arista/fc18-gcc5.4.0/
+arista-fc18-gcc6.3.1-glibc2.18.deb | >= 4.22.0F | /opt/arista/fc18-gcc6.3.1-glibc2.18/
 
-The cross-compiler itself is a 32bit executable, which your 64bit system can run as long as the corresponding libraries have been installed:
+Before EOS 4.22 the cross-compiler itself was a 32bit executable, which your 64bit system can run as long as the corresponding libraries have been installed:
 
 ```
 sudo apt-get install -y libc6-i386
 ```
+
+With EOS 4.22 the cross-compiler is a 64bit executable that can produce both 32 bit (with option -m32) and 64 bit (with option -m64) executables. That is because now there is also a 64 bit variant of EOS (that can be used on routers with enough RAM).
 
 That cross-compiler comes with all the standard libraries as they are installed on the EOS switch (and links against those, not the ones natively installed on Ubuntu). However, the fc14 versions of the cross-compiler environment do not have the exact same SSL library as the switches, nor the corresponding SSL related development header files (we do keep SSL current in terms of security vulnerabilities, so it changes quite often).
 
@@ -86,6 +89,8 @@ The debian package is installed like this:
 sudo dpkg -i arista-fc14.deb
 ```
 and can be un-installed with the corresponding -r option.
+
+The cross-compiler is also available as an rpm, see https://www.arista.com/en/support/software-download
 
 Here is a full end-to-end example:
 ```
