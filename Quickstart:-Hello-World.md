@@ -8,7 +8,7 @@ The complete code for the agent can be found in the examples directory, at [Hell
 There are two steps to running your agent on an Arista device. The first is installing the EOS SDK extension on EOS. This extension exists per-release-per-EOS-version, and contains the underlying `libeos.so` library which translates the SDK APIs to underlying EOS state updates. The second step is to build your agent and transfer it to a switch.
 
 ### Installing EOS SDK on your switch
-First, we'll need an EOS instance where we can run our new agent. That means we'll need either a vEOS virtual machine or a physical switch. We then need to install the EOS SDK RPM, which contains the binary implementation of the SDK. Follow the [download and installation instructions](Downloading and Installing the SDK) for information on how to complete both of these steps.
+First, we'll need an EOS instance where we can run our new agent. That means we'll need either a vEOS virtual machine or a physical switch. We then need to install the EOS SDK RPM, which contains the binary implementation of the SDK. Follow the [download and installation instructions](https://github.com/aristanetworks/EosSdk/wiki/Downloading-and-Installing-the-SDK) for information on how to complete both of these steps.
 
 ### Building your agent
 If you want to use the Python version of the agent, there is no need to build anything. All you need to do is copy the script to the switch. This means you can `scp` the file to the `switch:/mnt/flash` directly, or you can use the `copy` CLI that EOS provides:
