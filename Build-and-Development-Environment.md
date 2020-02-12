@@ -73,7 +73,8 @@ arista-fc14.deb | < 4.17.0F | /opt/arista/fc14/
 arista-fc18-gcc4-9-2.deb | >= 4.17.0F | /opt/arista/fc18-gcc4.9.2/
 arista-fc18-gcc5-4-0.deb | >= 4.20.0F | /opt/arista/fc18-gcc5.4.0/
 arista-fc18-gcc6.3.1-glibc2.18.deb | >= 4.22.0F | /opt/arista/fc18-gcc6.3.1-glibc2.18/
-arista-centos7-5-gcc6-3-1-glibc2-17.deb | >= 4.22.1 | /opt/arista/centos7.5-gcc6.3.1-glibc2.17/
+arista-centos7-5-gcc6-3-1-glibc2-17.deb | >= 4.23.0 | /opt/arista/centos7.5-gcc6.3.1-glibc2.17/
+arista-centos7-5-gcc6-5-0-glibc2-17.deb | >= 4.23.2 | /opt/arista/centos7.5-gcc6.5.0-glibc2.17/
 
 Before EOS 4.22 the cross-compiler itself was a 32bit executable, which your 64bit system can run as long as the corresponding libraries have been installed:
 
