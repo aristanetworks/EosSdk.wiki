@@ -137,9 +137,10 @@ Note that if you constantly switch between different EosSdk versions and share a
 ### Download the Cross Compiler
 Sometimes available via ftp, for easier pickup of pre-releases (old files get sweeped, so might disappear):
 ```
-ftp://ftp.arista.com/data/ar/crossgcc/arista-fc14.deb
-ftp://ftp.arista.com/data/ar/crossgcc/arista-fc18-gcc4-9-2.deb
-ftp://ftp.arista.com/data/ar/crossgcc/arista-fc18-gcc5-4-0.deb
+ftp://ftp.arista.com/data/ar/crossgcc/arista-centos7-5-gcc6-3-1-glibc2-17.deb
+ftp://ftp.arista.com/data/ar/crossgcc/arista-centos7.5-gcc6.3.1-glibc2.17-1.0-0.i686.rpm
+ftp://ftp.arista.com/data/ar/crossgcc/arista-centos7-5-gcc6-5-0-glibc2-17.deb
+ftp://ftp.arista.com/data/ar/crossgcc/arista-centos7.5-gcc6.5.0-glibc2.17-1.0-0.i686.rpm
 
 ```
 But the official place to get the cross-compiler is https://www.arista.com/en/support/software-download, so having an account and signing an EULA is de rigueur. Click open the "EOS SDK" folder, then the "Cross-Compiler" folder.
