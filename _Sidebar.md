@@ -15,5 +15,5 @@
 
 # Resources
 * [Releases](https://github.com/aristanetworks/EosSdk/releases)
-* [API Documentation](http://aristanetworks.github.io/EosSdk/docs/2.10.0/ref/index.html)
+* [API Documentation](http://aristanetworks.github.io/EosSdk/docs/2.12.0/ref/index.html)
 * [RPM downloads](https://www.arista.com/en/support/software-download)
