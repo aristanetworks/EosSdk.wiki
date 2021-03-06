@@ -65,7 +65,7 @@ against the library. This is fairly straightforward: when compiling your program
 If you want to statically link with a different version of a standard library that libeos.so also links against, then depending on the case, this might cause binary incompatibility issues, as can be the case with libstdc++ that defines the std::map etc. data structures, since some EosSdk APIs use those data structures, which are thus passed between your code and our code, and therefore should have been compiled against the same header files to ensure binary compatibility. Since libstdc++ is normally tied to the gcc version, and libstdc++ is not as backwards compatible / versioned as libc is, this essentially means that if you use such EosSdk APIs, you better use the same gcc version as EOS did to build itself.
 
 ## Cross-Compiler
-To facilitate the building requirements, we have a cross-compiler for Ubuntu, distributed as a Debian package, that you can install on your system in case you do not have the same version of gcc and libraries than those used in the EOS ecosystem. Because libstdc++ is tied to the gcc version, and libstdc++ versions are not always binary compatible (unlike libc), we need a different cross-compiler each time we upgrade gcc. We upgraded gcc during EOS release 4.17.0F and again during EOS release 4.20.0F, so we have 3 cross-compiler packages.
+To facilitate the building requirements, we have a cross-compiler for Ubuntu, distributed as a Debian package, that you can install on your system in case you do not have the same version of gcc and libraries than those used in the EOS ecosystem. Because libstdc++ is tied to the gcc version, and libstdc++ versions are not always binary compatible (unlike libc), we usually needed a different cross-compiler each time we upgraded gcc. Lately libstdc++ has been more stable tough, however we do compile our gcc in 4.0 binary compatibility mode, and this is not the default, also we changed some other defaults (the sse optimisations for example) and most EOS are still running 32 bit code, so a cross-compiler environment that also comes with the exact library versions found on the switch is still very valuable. Plus moving to a later gcc version gives you more compile options and warnings, so upgrading to a new cross-compiler is always advantageous.
 
 Cross-Compiler Package | Use With EOS Target | installs to
 ----- | ---- | ----
@@ -75,6 +75,7 @@ arista-fc18-gcc5-4-0.deb | >= 4.20.0F | /opt/arista/fc18-gcc5.4.0/
 arista-fc18-gcc6.3.1-glibc2.18.deb | >= 4.22.0F | /opt/arista/fc18-gcc6.3.1-glibc2.18/
 arista-centos7-5-gcc6-3-1-glibc2-17.deb | >= 4.23.0 | /opt/arista/centos7.5-gcc6.3.1-glibc2.17/
 arista-centos7-5-gcc6-5-0-glibc2-17.deb | >= 4.23.2 | /opt/arista/centos7.5-gcc6.5.0-glibc2.17/
+arista-centos7-5-gcc8-4-0-glibc2-17.deb | >= 4.25.0 | /opt/arista/centos7.5-gcc8.4.0-glibc2.17/
 
 Before EOS 4.22 the cross-compiler itself was a 32bit executable, which your 64bit system can run as long as the corresponding libraries have been installed:
 
@@ -82,7 +83,7 @@ Before EOS 4.22 the cross-compiler itself was a 32bit executable, which your 64b
 sudo apt-get install -y libc6-i386
 ```
 
-With EOS 4.22 the cross-compiler is a 64bit executable that can produce both 32 bit (with option -m32) and 64 bit (with option -m64) executables. That is because now there is also a 64 bit variant of EOS (that can be used on routers with enough RAM).
+With EOS 4.22 the cross-compiler is a 64bit executable that can produce both 32 bit (with option -m32) and 64 bit (with option -m64, the default) executables. That is because now there is also a 64 bit variant of EOS (that can be used on routers with enough RAM).
 
 That cross-compiler comes with all the standard libraries as they are installed on the EOS switch (and links against those, not the ones natively installed on Ubuntu). However, the fc14 versions of the cross-compiler environment do not have the exact same SSL library as the switches, nor the corresponding SSL related development header files (we do keep SSL current in terms of security vulnerabilities, so it changes quite often).
 
