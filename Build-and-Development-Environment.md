@@ -142,6 +142,15 @@ ftp://ftp.arista.com/data/ar/crossgcc/arista-centos7-5-gcc6-3-1-glibc2-17.deb
 ftp://ftp.arista.com/data/ar/crossgcc/arista-centos7.5-gcc6.3.1-glibc2.17-1.0-0.i686.rpm
 ftp://ftp.arista.com/data/ar/crossgcc/arista-centos7-5-gcc6-5-0-glibc2-17.deb
 ftp://ftp.arista.com/data/ar/crossgcc/arista-centos7.5-gcc6.5.0-glibc2.17-1.0-0.i686.rpm
-
 ```
 But the official place to get the cross-compiler is https://www.arista.com/en/support/software-download, so having an account and signing an EULA is de rigueur. Click open the "EOS SDK" folder, then the "Cross-Compiler" folder.
+
+Newly, the 3 last versions of the cross-compiler have been uploaded to GitHub, and you can conveniently wget them from there:
+```
+https://github.com/aristanetworks/EosSdk-cross-compiler/releases
+```
+With the latest version being:
+```
+http://github.com/aristanetworks/EosSdk-cross-compiler/releases/download/v4.25.0/arista-centos7.5-gcc8.4.0-glibc2.17-1.0-0.i686.rpm
+http://github.com/aristanetworks/EosSdk-cross-compiler/releases/download/v4.25.0/arista-centos7-5-gcc8-4-0-glibc2-17.deb
+```
