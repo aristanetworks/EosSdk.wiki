@@ -38,12 +38,14 @@ switch(config-daemon-HelloWorldAgent)# no shutdown
 
 The `daemon` CLI allows you to run your agent in the context of EOS's process manager. This means that if the process ever dies, hangs, or otherwise runs into issues, the process manager will restart your agent to get you back into a working state. After entering the `daemon` configuration mode, we specify the path to the executable. In the above snippet, we assume you've copied `HelloWorld.py` to `/mnt/flash`. Any other path to an executable will work as well. Finally, we issue a `no shutdown` to start the agent.
 
-When an agent starts up, it must synchronize with Sysdb to receive all state the agent cares about. Since release 4.16.x a "mount profile" needs to be installed into `/usr/lib/SysdbMountProfiles` for that purpose. Without such profile you would see this in the agent's logfile:
+When an agent starts up, it must synchronize with Sysdb to receive all state the agent cares about. Since release 4.16.x and until 4.26.0 a "mount profile" needs to be installed into `/usr/lib/SysdbMountProfiles` for that purpose. Without such profile you would see this in the agent's logfile:
 ```
 [admin@myEosSwitch ~]$ cat /var/log/agents/HelloWorld-*
 waiting for connection to Sysdb ..........................................
 ```
 ### Intermezzo: Creating a Mount Profile
+*Note*: starting with EOS release 4.26.0, mount profiles are no longer required, and in fact you should remove any you have, since not having any causes more efficient memory and cpu usage.
+
 The first line of the profile identifies the agent the profile is for; the filename itself is irrelevant (just needs to be unique, best to use the name of the agent though). After that first line there is a line for each "manager" that your agent uses. What a "manager" is will become evident once you see the code...
 
 There is a brute-force/template profile (mounts everything) which can be used as a guide at `/usr/lib/SysdbMountProfiles/EosSdkAll`. Its first line needs to be adapted according to your agent's binary name: replace the "EosSdk" part of the first line with the basename of your binary. Then optionally remove the lines that are not needed by your agent (for performance reasons).
