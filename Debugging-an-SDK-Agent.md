@@ -4,7 +4,7 @@ There are many different ways to debug your agent while it is running on the swi
 
 ## Manually running your agent
 
-You do not have to use the `daemon Agent` CLI commands to start your agent. Instead you can drop into bash and manually run your agent, assuming you use an EOS release pre 4.17.0F (after that it was disabled for legal reasons, see also [Create a Mount-Profile](https://github.com/aristanetworks/EosSdk/wiki/Quickstart%3A-Hello-World#intermezzo-creating-a-mount-profile) for details of what happens at the 4.17.0F juncture):
+You do not have to use the `daemon Agent` CLI commands to start your agent. Instead you can drop into bash and manually run your agent, assuming you use an EOS release pre 4.17.0F (after that it was disabled for legal reasons, see also [Create a Mount-Profile](https://github.com/aristanetworks/EosSdk/wiki/Quickstart%3A-Hello-World#intermezzo-creating-a-mount-profile) for details of what happens at the 4.17.0F juncture) or since 4.26.0 (legal restrictions removed):
 ```sh
 switch> enable
 switch# bash
