@@ -166,20 +166,21 @@ It looks something like this:
 ```
 # Build the image, instanciate a container, get into the container
 # Assuming code-to-be-compiled is in /src on the host (and map that to /src in the container).
-docker build . -f Dockerfile -t EOS-xgcc
+wget -O Dockerfile.EOS https://raw.githubusercontent.com/aristanetworks/EosSdk/master/Dockerfile
+docker build . -f Dockerfile.EOS -t EOS-xgcc
 docker run -v /src:/src -itd --name EOS-xgcc-1  EOS-xgcc
 docker exec -it EOS-xgcc-1 /bin/bash
 
 # Now build HelloWorld (HelloWorld.cpp is from EosSdk-stubs*.tar.gz, under /examples)
 cd /src
-g++      -g -o /src/HelloWorld.o -c /src/HelloWorld.cpp
-g++      -g -o /src/HelloWorld      /src/HelloWorld.o  -leos -lrt
-g++ -m32 -g -o /src/HelloWorld.o -c /src/HelloWorld.cpp
-g++ -m32 -g -o /src/HelloWorld32    /src/HelloWorld.o  -leos -lrt
+g++      -g -o /src/build/HelloWorld.o -c /src/HelloWorld.cpp
+g++      -g -o /src/build/HelloWorld      /src/HelloWorld.o  -leos -lrt
+g++ -m32 -g -o /src/build/HelloWorld.o -c /src/HelloWorld.cpp
+g++ -m32 -g -o /src/build/HelloWorld32    /src/HelloWorld.o  -leos -lrt
 exit
 
 # Test it
-scp /src/HelloWorld root@eosRouter:/tmp
+scp /src/build/HelloWorld root@eosRouter:/tmp
 ssh eosRouter
 eosRouter(config)#daemon HelloWorld
 eosRouter(config-daemon-HelloWorld)#exe /tmp/HelloWorld
