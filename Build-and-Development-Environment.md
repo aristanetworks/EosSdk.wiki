@@ -76,6 +76,7 @@ arista-fc18-gcc6.3.1-glibc2.18.deb | >= 4.22.0F | /opt/arista/fc18-gcc6.3.1-glib
 arista-centos7-5-gcc6-3-1-glibc2-17.deb | >= 4.23.0 | /opt/arista/centos7.5-gcc6.3.1-glibc2.17/
 arista-centos7-5-gcc6-5-0-glibc2-17.deb | >= 4.23.2 | /opt/arista/centos7.5-gcc6.5.0-glibc2.17/
 arista-centos7-5-gcc8-4-0-glibc2-17.deb | >= 4.25.0 | /opt/arista/centos7.5-gcc8.4.0-glibc2.17/
+arista-gcc11.deb | >= 4.32.0 | /opt/arista/gcc11/
 
 Before EOS 4.22 the cross-compiler itself was a 32bit executable, which your 64bit system can run as long as the corresponding libraries have been installed:
 
@@ -149,8 +150,48 @@ Newly, the 3 last versions of the cross-compiler have been uploaded to GitHub, a
 ```
 https://github.com/aristanetworks/EosSdk-cross-compiler/releases
 ```
-With the latest version being:
+With the latest versions being:
 ```
-http://github.com/aristanetworks/EosSdk-cross-compiler/releases/download/v4.25.0/arista-centos7.5-gcc8.4.0-glibc2.17-1.0-0.i686.rpm
-http://github.com/aristanetworks/EosSdk-cross-compiler/releases/download/v4.25.0/arista-centos7-5-gcc8-4-0-glibc2-17.deb
+https://github.com/aristanetworks/EosSdk-cross-compiler/releases/download/v4.25.0/arista-centos7-5-gcc8-4-0-glibc2-17.deb
+https://github.com/aristanetworks/EosSdk-cross-compiler/releases/download/v4.32.0/arista-gcc11.deb
+```
+## Docker based Cross-Compiler
+Later EosSdk versions also come with a Dockerfile to build a docker image that contains the EOS cross-compiler.
+You can use Dockerfile to build a docker image and then instantiate a container from that image. 
+When running the container, map the parts of your filesystem that contain your EosSdk application code into the container so you can build your EosSdk app using the tool-chain from the container (which is exactly the same tool-chain that compiled the EOS applications/libs on your switch).
+
+Might be more difficult to insert into a build system though, since it involves more than just setting CC=/opt/arista/gcc11/bin/gcc, but also does not require root privilege to install the cross-compiler into /opt. And creating a docker image per EosSdk release is more flexible than replacing /opt/arista/gcc11/include/eos and /opt/arista/gcc11/usr/lib/libeos.so with the EosSdk version du jour.
+
+It looks something like this:
+```
+# Build the image, instanciate a container, get into the container
+# Assuming code-to-be-compiled is in /src on the host (and map that to /src in the container).
+docker build . -f Dockerfile -t EOS-xgcc
+docker run -v /src:/src -itd --name EOS-xgcc-1  EOS-xgcc
+docker exec -it EOS-xgcc-1 /bin/bash
+
+# Now build HelloWorld (HelloWorld.cpp is from EosSdk-stubs*.tar.gz, under /examples)
+cd /src
+g++      -g -o /src/HelloWorld.o -c /src/HelloWorld.cpp
+g++      -g -o /src/HelloWorld      /src/HelloWorld.o  -leos -lrt
+g++ -m32 -g -o /src/HelloWorld.o -c /src/HelloWorld.cpp
+g++ -m32 -g -o /src/HelloWorld32    /src/HelloWorld.o  -leos -lrt
+exit
+
+# Test it
+scp /src/HelloWorld root@eosRouter:/tmp
+ssh eosRouter
+eosRouter(config)#daemon HelloWorld
+eosRouter(config-daemon-HelloWorld)#exe /tmp/HelloWorld
+eosRouter(config-daemon-HelloWorld)#no shut
+eosRouter(config-daemon-HelloWorld)#option name value AristaCustomer
+eosRouter(config-daemon-HelloWorld)#show daemon HelloWorld | grep greeting
+greeting       Hello AristaCustomer!
+eosRouter(config-daemon-HelloWorld)#
+exit
+
+# cleanup
+docker stop EOS-xgcc-1
+docker rm EOS-xgcc-1
+docker rmi EOS-xgcc
 ```
