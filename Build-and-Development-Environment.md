@@ -164,7 +164,7 @@ Might be more difficult to insert into a build system though, since it involves 
 
 It looks something like this:
 ```
-# Build the image, instanciate a container, get into the container
+# Build the image, instantiate a container, get into the container
 # Assuming code-to-be-compiled is in /src on the host (and map that to /src in the container).
 wget -O Dockerfile.EOS https://raw.githubusercontent.com/aristanetworks/EosSdk/master/Dockerfile
 docker build . -f Dockerfile.EOS -t EOS-xgcc
