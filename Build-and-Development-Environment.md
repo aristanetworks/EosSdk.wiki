@@ -174,9 +174,9 @@ docker exec -it EOS-xgcc-1 /bin/bash
 # Now build HelloWorld (HelloWorld.cpp is from EosSdk-stubs*.tar.gz, under /examples)
 cd /src
 g++      -g -o /src/build/HelloWorld.o -c /src/HelloWorld.cpp
-g++      -g -o /src/build/HelloWorld      /src/HelloWorld.o  -leos -lrt
+g++      -g -o /src/build/HelloWorld      /src/build/HelloWorld.o  -leos -lrt
 g++ -m32 -g -o /src/build/HelloWorld.o -c /src/HelloWorld.cpp
-g++ -m32 -g -o /src/build/HelloWorld32    /src/HelloWorld.o  -leos -lrt
+g++ -m32 -g -o /src/build/HelloWorld32    /src/build/HelloWorld.o  -leos -lrt
 exit
 
 # Test it
